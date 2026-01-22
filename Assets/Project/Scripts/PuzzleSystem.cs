@@ -6,11 +6,7 @@ using UnityEngine.InputSystem;
 
 public class PuzzleSystem : MonoBehaviour
 {
-    public GameObject[] dropPrefabs;
-    public float cellSize = 2f;
-
-    List<List<int>> puzzle;
-    GameObject[,] views;
+    List<List<int>> puzzle = new List<List<int>>();
 
     private int row = 0;        // 行
     private int col = 0;        // 列
@@ -22,38 +18,17 @@ public class PuzzleSystem : MonoBehaviour
     {
         puzzle = new List<List<int>>()
         {
-            new List<int>{1, 2, 3, 4, 0, 5},
-            new List<int>{2, 4, 0, 1, 3, 5},
-            new List<int>{4, 1, 0, 3, 2, 5},
-            new List<int>{3, 0, 4, 1, 2, 5},
-            new List<int>{0, 1, 3, 2, 4, 5},
-            new List<int>{5, 2, 0, 4, 1, 3},
+            new List<int>{1, 2, 3, 4, 5},
+            new List<int>{2, 4, 5, 1, 3},
+            new List<int>{4, 1, 5, 3, 2},
+            new List<int>{3, 4, 5, 1, 2},
+            new List<int>{5, 1, 3, 2, 4},
         };
-
-        int h = puzzle.Count;
-        int w = puzzle[0].Count;
-
-        views = new GameObject[h, w];
-
-        for (int y = 0; y < h; ++y)
-        {
-            for (int x = 0; x < w; ++x)
-            {
-                int type = puzzle[y][x];
-                GameObject obj = Instantiate(dropPrefabs[type], transform);
-                obj.transform.localPosition = GridToWorld(x, y);
-                views[y, x] = obj;
-            }
-        }
 
         puzzleAction = InputSystem.actions.FindAction("Action");
         rowSelect = InputSystem.actions.FindAction("RowSelect");
         columSelect = InputSystem.actions.FindAction("ColumSelect");
-    }
 
-    Vector2 GridToWorld(int x, int y)
-    {
-        return new Vector2(x * cellSize, -y * cellSize);
     }
 
     void Update()
@@ -61,43 +36,39 @@ public class PuzzleSystem : MonoBehaviour
         int h = puzzle.Count;
         int w = puzzle[0].Count;
 
-        //---------------------------
-        //InputSystemに変える
-        //---------------------------
-        
         // 行選択
-        //if (Input.GetKeyDown(KeyCode.Q))
-        //{
-        //    row = (row + 1) % h;
-        //}
-//
-        //// 列選択
-        //if (Input.GetKeyDown(KeyCode.E))
-        //{
-        //    col = (col + 1) % w;
-        //}
-//
-        //// 選択された行を左に移動
-        //if (Input.GetKeyDown(KeyCode.A))
-        //{
-        //    SlideRowLeft(row);
-        //}
-        //// 選択された行を右に移動
-        //else if (Input.GetKeyDown(KeyCode.D))
-        //{
-        //    SlideRowRight(row);
-        //}
-//
-        //// 選択された行を上に移動
-        //if (Input.GetKeyDown(KeyCode.W))
-        //{
-        //    SlideColumUp(col);
-        //}
-        //// 選択された行を下に移動
-        //else if (Input.GetKeyDown(KeyCode.S))
-        //{
-        //    SlideColumDown(col);
-        //}
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            row = (row + 1) % h;
+        }
+        
+        // 列選択
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            col = (col + 1) % w;
+        }
+
+        // 選択された行を左に移動
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            SlideRowLeft(row);
+        }
+        // 選択された行を右に移動
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
+            SlideRowRight(row);
+        }
+
+        // 選択された行を上に移動
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            SlideColumUp(col);
+        }
+        // 選択された行を下に移動
+        else if (Input.GetKeyDown(KeyCode.S))
+        {
+            SlideColumDown(col);
+        }
 
     }
 
@@ -151,5 +122,22 @@ public class PuzzleSystem : MonoBehaviour
         }
 
         puzzle[0][c] = last;
+    }
+
+    void DrawDebug()
+    {
+        string s = "\n--- Puzzle ---\n";
+
+        for (int y = 0; y < puzzle.Count; y++)
+        {
+            for (int x = 0; x < puzzle[y].Count; x++)
+            {
+                s += puzzle[y][x] + " ";
+            }
+            s += "\n";
+        }
+
+        s += $"Row:{row + 1} Col:{col + 1}";
+        Debug.Log(s);
     }
 }
