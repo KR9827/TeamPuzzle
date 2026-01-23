@@ -1,24 +1,35 @@
 using System.Collections.Generic;
-using System.Data;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PuzzleSystem : MonoBehaviour
 {
     public GameObject[] dropPrefabs;
+    public GameObject[] rowPrefabs;
+    public GameObject[] colPrefabs;
     public float cellSize = 2f;
 
     List<List<int>> puzzle;
     GameObject[,] views;
 
-    private int row = 0;        // 行
-    private int col = 0;        // 列
-    private InputAction puzzleAction;
-    private InputAction rowSelect;
-    private InputAction columSelect;
+    private int row = 0;        // 選択中の行
+    private int col = 0;        // 選択中の列
+
+    // Input Actions
+    private InputAction selectRow;  // 行選択
+    private InputAction selectCol;  // 列選択
+    private InputAction move;       // スライド
     
     void Start()
+    {
+        InitPuzzle();
+        InitInput();
+    }
+
+    // -------------------------
+    // パズルの初期化
+    // -------------------------
+    void InitPuzzle()
     {
         puzzle = new List<List<int>>()
         {
@@ -45,17 +56,171 @@ public class PuzzleSystem : MonoBehaviour
                 views[y, x] = obj;
             }
         }
-
-        puzzleAction = InputSystem.actions.FindAction("Action");
-        rowSelect = InputSystem.actions.FindAction("RowSelect");
-        columSelect = InputSystem.actions.FindAction("ColumSelect");
     }
 
+    // -------------------------
+    // Input System の初期化
+    // -------------------------
+    void InitInput()
+    {
+        var actions = InputSystem.actions;
+
+        // Input Actions を取得
+        selectRow = actions.FindAction("selectRow");
+        selectCol = actions.FindAction("selectCol");
+        move = actions.FindAction("move");
+
+        // イベント登録
+        selectRow.performed += OnSelectRow;
+        selectCol.performed += OnSelectCol;
+        move.performed += OnMove;
+    }
+
+    // グリッド座標をワールド座標に変換
     Vector2 GridToWorld(int x, int y)
     {
         return new Vector2(x * cellSize, -y * cellSize);
     }
 
+    // 行選択
+    public void OnSelectRow(InputAction.CallbackContext ctx)
+    {
+        int value = int.Parse(ctx.control.displayName) - 1;
+        row = Mathf.Clamp(value, 0, 5);
+
+        Debug.Log($"Row Selected: {row}");
+        UpdateRowHighlight();
+    }
+
+        void UpdateRowHighlight()
+    {
+        for (int i = 0; i < rowPrefabs.Length; i++)
+        {
+            SetAlpha(rowPrefabs[i], i == row ? 0.5f : 0f);
+        }
+    }
+
+    // 列選択
+    public void OnSelectCol(InputAction.CallbackContext ctx)
+    {
+        string key = ctx.control.displayName.ToLower();
+        string keys = "qwerty";
+
+        int index = keys.IndexOf(key);
+        if (index >= 0) col = index;
+
+        Debug.Log($"Column Selected: {col}");
+        UpdateColHighlight();
+    }
+
+        void UpdateColHighlight()
+    {
+        for (int i = 0; i < colPrefabs.Length; i++)
+        {
+            SetAlpha(colPrefabs[i], i == col ? 0.5f : 0f);
+        }
+    }
+
+    // 透明度
+    void SetAlpha(GameObject obj, float alpha)
+    {
+        var renderer = obj.GetComponent<SpriteRenderer>();
+        if (renderer != null)
+        {
+            Color c = renderer.color;
+            c.a = alpha;
+            renderer.color = c;
+        }
+    }
+
+
+    // 矢印キーでスライド
+    public void OnMove(InputAction.CallbackContext ctx)
+    {
+        Vector2 dir = ctx.ReadValue<Vector2>();
+
+        // 左右入力 行スライドへ
+        if (dir.x < 0) SlideRowLeft(row);
+        else if (dir.x > 0) SlideRowRight(row);
+
+        // 上下入力 列スライドへ
+        if (dir.y > 0) SlideColumnUp(col);
+        else if (dir.y < 0) SlideColumnDown(col);
+
+        UpdateView();
+    }
+
+    // -------------------------
+    // Slide Logic
+    // -------------------------
+    // 行を左にスライド
+    void SlideRowLeft(int r)
+    {
+        var list = puzzle[r];
+        int first = list[0];
+
+        for (int i = 0; i < list.Count - 1; ++i)
+            list[i] = list[i + 1];
+
+        list[list.Count - 1] = first;
+    }
+
+    // 行を右にスライド
+    void SlideRowRight(int r)
+    {
+        var list = puzzle[r];
+        int last = list[list.Count - 1];
+
+        for (int i = list.Count - 1; i > 0; --i)
+            list[i] = list[i - 1];
+
+        list[0] = last;
+    }
+
+    // 列を上にスライド
+    void SlideColumnUp(int c)
+    {
+        int h = puzzle.Count;
+        int first = puzzle[0][c];
+
+        for (int y = 0; y < h - 1; ++y)
+            puzzle[y][c] = puzzle[y + 1][c];
+
+        puzzle[h - 1][c] = first;
+    }
+
+        // 列を下にスライド
+    void SlideColumnDown(int c)
+    {
+        int h = puzzle.Count;
+        int last = puzzle[h - 1][c];
+
+        for (int y = h - 1; y > 0; --y)
+            puzzle[y][c] = puzzle[y - 1][c];
+
+        puzzle[0][c] = last;
+    }
+
+    // 見た目の更新
+    void UpdateView()
+    {
+        int h = puzzle.Count;
+        int w = puzzle[0].Count;
+
+        for (int y = 0; y < h; ++y)
+        {
+            for (int x = 0; x < w; ++x)
+            {
+                int type = puzzle[y][x];
+                views[y, x].transform.localPosition = GridToWorld(x, y);
+            }
+        }
+    }
+}
+
+
+
+/*
     void Update()
     {
         int h = puzzle.Count;
@@ -153,3 +318,4 @@ public class PuzzleSystem : MonoBehaviour
         puzzle[0][c] = last;
     }
 }
+*/
