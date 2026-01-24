@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Video;
 
 public class PuzzleSystem : MonoBehaviour
 {
@@ -76,6 +77,22 @@ public class PuzzleSystem : MonoBehaviour
         move.performed += OnMove;
     }
 
+    // 入力の受付を開始
+    void OnEnable()
+    {
+        selectRow?.Enable();            // ?.：nullの場合は何もしないって意味らしい
+        selectCol?.Enable();
+        move?.Enable();
+    }
+
+    // 入力の受付を停止
+    void OnDisable()
+    {
+        selectRow?.Disable();
+        selectCol?.Disable();
+        move?.Disable();
+    }
+
     // グリッド座標をワールド座標に変換
     Vector2 GridToWorld(int x, int y)
     {
@@ -138,6 +155,7 @@ public class PuzzleSystem : MonoBehaviour
     public void OnMove(InputAction.CallbackContext ctx)
     {
         Vector2 dir = ctx.ReadValue<Vector2>();
+        Debug.Log(dir);
 
         // 左右入力 行スライドへ
         if (dir.x < 0) SlideRowLeft(row);
@@ -163,6 +181,15 @@ public class PuzzleSystem : MonoBehaviour
             list[i] = list[i + 1];
 
         list[list.Count - 1] = first;
+
+        // viewsの方も移動させる
+        GameObject firstObj = views[r, 0];
+        int w = puzzle[0].Count;
+        for (int x = 0; x < w - 1; ++x)
+        {
+            views[r, x] = views[r, x + 1];
+        }
+        views[r, w - 1] = firstObj;
     }
 
     // 行を右にスライド
@@ -175,6 +202,15 @@ public class PuzzleSystem : MonoBehaviour
             list[i] = list[i - 1];
 
         list[0] = last;
+
+        // viewsの方も
+        int w = puzzle[0].Count;
+        GameObject lastObj = views[r, w - 1];
+        for (int x = w - 1; x > 0; --x)
+        {
+            views[r, x] = views[r, x - 1];
+        }
+        views[r, 0] = lastObj;
     }
 
     // 列を上にスライド
@@ -183,10 +219,18 @@ public class PuzzleSystem : MonoBehaviour
         int h = puzzle.Count;
         int first = puzzle[0][c];
 
-        for (int y = 0; y < h - 1; ++y)
-            puzzle[y][c] = puzzle[y + 1][c];
+        for (int j = 0; j < h - 1; ++j)
+            puzzle[j][c] = puzzle[j + 1][c];
 
         puzzle[h - 1][c] = first;
+
+        // viewsの方も
+        GameObject firstObj = views[0, c];
+        for (int y = 0; y < h - 1; ++y)
+        {
+            views[y, c] = views[y + 1, c];
+        }
+        views[h - 1, c] = firstObj;
     }
 
         // 列を下にスライド
@@ -195,10 +239,18 @@ public class PuzzleSystem : MonoBehaviour
         int h = puzzle.Count;
         int last = puzzle[h - 1][c];
 
-        for (int y = h - 1; y > 0; --y)
-            puzzle[y][c] = puzzle[y - 1][c];
+        for (int j = h - 1; j > 0; --j)
+            puzzle[j][c] = puzzle[j - 1][c];
 
         puzzle[0][c] = last;
+
+        // viewsの方も
+        GameObject lastObj = views[h - 1, c];
+        for (int y = h - 1; y > 0; --y)
+        {
+            views[y, c] = views[y - 1, c];
+        }
+        views[0, c] = lastObj;
     }
 
     // 見た目の更新
@@ -212,6 +264,7 @@ public class PuzzleSystem : MonoBehaviour
             for (int x = 0; x < w; ++x)
             {
                 int type = puzzle[y][x];
+
                 views[y, x].transform.localPosition = GridToWorld(x, y);
             }
         }
