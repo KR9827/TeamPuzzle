@@ -539,7 +539,7 @@ GameObject:
   m_Component:
   - component: {fileID: 902071655}
   m_Layer: 0
-  m_Name: Row
+  m_Name: Col
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1297,7 +1297,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1817506469}
   - component: {fileID: 1817506470}
-  - component: {fileID: 1817506471}
   m_Layer: 0
   m_Name: PuzzleSystem
   m_TagString: Untagged
@@ -1340,50 +1339,20 @@ MonoBehaviour:
   - {fileID: 6013783771147866393, guid: 6b7a7e546468727438ff528db3b6a91d, type: 3}
   - {fileID: 8606518957683661232, guid: 5fafe7c16ad3d374092cf6297eb96941, type: 3}
   rowPrefabs:
-  - {fileID: 685455345}
-  - {fileID: 947951193}
-  - {fileID: 2031335018}
-  - {fileID: 1760420260}
-  - {fileID: 1055245781}
-  - {fileID: 759012844}
-  colPrefabs:
   - {fileID: 1907682624}
   - {fileID: 1241204248}
   - {fileID: 1088100173}
   - {fileID: 1982218818}
   - {fileID: 1247696162}
   - {fileID: 1772880062}
+  colPrefabs:
+  - {fileID: 685455345}
+  - {fileID: 947951193}
+  - {fileID: 2031335018}
+  - {fileID: 1760420260}
+  - {fileID: 1055245781}
+  - {fileID: 759012844}
   cellSize: 2
---- !u!114 &1817506471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1817506468}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Puzzle
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1 &1907682624
 GameObject:
   m_ObjectHideFlags: 0
@@ -1667,7 +1636,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2089371740}
   m_Layer: 0
-  m_Name: Col
+  m_Name: Row
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2050,5 +2019,5 @@ SceneRoots:
   - {fileID: 7683280950418221120}
   - {fileID: 8156627933997962195}
   - {fileID: 1817506469}
-  - {fileID: 902071655}
   - {fileID: 2089371740}
+  - {fileID: 902071655}
