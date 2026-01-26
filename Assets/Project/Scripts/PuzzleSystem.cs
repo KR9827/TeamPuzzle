@@ -15,6 +15,8 @@ public class PuzzleSystem : MonoBehaviour
     private int row = 0;        // 選択中の行
     private int col = 0;        // 選択中の列
 
+    private int combo = 0;
+
     // Input Actions
     private InputAction selectRow;  // 行選択
     private InputAction selectCol;  // 列選択
@@ -165,6 +167,7 @@ public class PuzzleSystem : MonoBehaviour
         else if (dir.y < 0) SlideColumnDown(col);
 
         UpdateView();
+        CheckAndResolve();
     }
 
     // -------------------------
@@ -265,6 +268,140 @@ public class PuzzleSystem : MonoBehaviour
                 int type = puzzle[y][x];
 
                 views[y, x].transform.localPosition = GridToWorld(x, y);
+            }
+        }
+    }
+
+    // 3つ揃いを処理するメイン関数
+    void CheckAndResolve()
+    {
+        while (true)
+        {
+            var matches = FindMatches();
+            if (matches.Count == 0)
+                break;
+
+            ClearMatches(matches);
+            ApplyGravity();
+            Refill();
+            UpdateView();
+        }
+    }
+
+    // 3つ揃い検知
+    List<Vector2Int> FindMatches()
+    {
+        List<Vector2Int> result = new List<Vector2Int>();
+        int h = puzzle.Count;
+        int w = puzzle[0].Count;
+
+        // 横方向チェック
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w - 2; x++)
+            {
+                int a = puzzle[y][x];
+                int b = puzzle[y][x + 1];
+                int c = puzzle[y][x + 2];
+
+                if (a != -1 && a == b && b == c)
+                {
+                    result.Add(new Vector2Int(x, y));
+                    result.Add(new Vector2Int(x + 1, y));
+                    result.Add(new Vector2Int(x + 2, y));
+                    combo ++;
+                    Debug.Log($"{combo}コンボ！");
+                }
+            }
+        }
+
+        // 縦方向チェック
+        for (int x = 0; x < w; x++)
+        {
+            for (int y = 0; y < h - 2; y++)
+            {
+                int a = puzzle[y][x];
+                int b = puzzle[y + 1][x];
+                int c = puzzle[y + 2][x];
+
+                if (a != -1 && a == b && b == c)
+                {
+                    result.Add(new Vector2Int(x, y));
+                    result.Add(new Vector2Int(x, y + 1));
+                    result.Add(new Vector2Int(x, y + 2));
+                    combo ++;
+                    Debug.Log($"{combo}コンボ！");
+                }
+            }
+        }
+
+        return result;
+    }
+
+    // 揃った場所を消す
+    void ClearMatches(List<Vector2Int> matches)
+    {
+        foreach (var pos in matches)
+        {
+            puzzle[pos.y][pos.x] = -1;
+
+            // 表示オブジェクトも消す
+            if (views[pos.y, pos.x] != null)
+            {
+                Destroy(views[pos.y, pos.x]);
+                views[pos.y, pos.x] = null;
+            }
+        }
+    }
+
+    // 上から落とす
+    void ApplyGravity()
+    {
+        int h = puzzle.Count;
+        int w = puzzle[0].Count;
+
+        for (int x = 0; x < w; x++)
+        {
+            int writeY = h - 1;
+
+            for (int y = h - 1; y >= 0; y--)
+            {
+                if (puzzle[y][x] != -1)
+                {
+                    puzzle[writeY][x] = puzzle[y][x];
+                    views[writeY, x] = views[y, x];
+                    writeY--;
+                }
+            }
+
+            // 残りは空にする
+            for (int y = writeY; y >= 0; y--)
+            {
+                puzzle[y][x] = -1;
+                views[y, x] = null;
+            }
+        }
+    }
+
+    //空いた場所をランダムに補充
+    void Refill()
+    {
+        int h = puzzle.Count;
+        int w = puzzle[0].Count;
+
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                if (puzzle[y][x] == -1)
+                {
+                    int type = Random.Range(0, dropPrefabs.Length);
+                    puzzle[y][x] = type;
+
+                    GameObject obj = Instantiate(dropPrefabs[type], transform);
+                    obj.transform.localPosition = GridToWorld(x, y);
+                    views[y, x] = obj;
+                }
             }
         }
     }
