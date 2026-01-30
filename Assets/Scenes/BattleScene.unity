@@ -2451,6 +2451,7 @@ MonoBehaviour:
   - {fileID: 1055245781}
   - {fileID: 759012844}
   cellSize: 2
+  animSpeed: 60
 --- !u!1 &1907682624
 GameObject:
   m_ObjectHideFlags: 0

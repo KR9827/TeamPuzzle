@@ -21,11 +21,65 @@ public class PuzzleSystem : MonoBehaviour
     private InputAction selectRow;  // 行選択
     private InputAction selectCol;  // 列選択
     private InputAction move;       // スライド
+
+    // アニメーション用のフラグと速度
+    bool isAnimating = false;
+    [SerializeField]float animSpeed = 20f; // 1フレームでほぼ到達するスピード
+
+    Vector3 OffscreenAbove(int x)
+    {
+        return GridToWorld(x, -1) + new Vector2(0, cellSize * 2);
+    }
+
+    Vector3 OffscreenLeft(int y)
+    {
+        return GridToWorld(-1, y) + new Vector2(-cellSize * 2, 0);
+    }
+
+    Vector3 OffscreenRight(int y)
+    {
+        return GridToWorld(6, y) + new Vector2(cellSize * 2, 0);
+    }
     
     void Start()
     {
         InitPuzzle();
         InitInput();
+    }
+
+    void Update()
+    {
+        if (isAnimating)
+        {
+            bool allDone = true;
+
+            int h = puzzle.Count;
+            int w = puzzle[0].Count;
+
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    if (views[y, x] == null) continue;
+
+                    Vector3 target = GridToWorld(x, y);
+                    Transform t = views[y, x].transform;
+
+                    // 位置を補間
+                    t.localPosition = Vector3.Lerp(t.localPosition, target, animSpeed * Time.deltaTime);
+
+                    // ほぼ到達したらスナップ
+                    if ((t.localPosition - target).sqrMagnitude > 0.001f)
+                        allDone = false;
+                    else
+                        t.localPosition = target;
+                }
+            }
+
+            // 全部動き終わったら終了
+            if (allDone)
+                isAnimating = false;
+        }
     }
 
     // -------------------------
@@ -81,7 +135,7 @@ public class PuzzleSystem : MonoBehaviour
     // 入力の受付を開始
     void OnEnable()
     {
-        selectRow?.Enable();            // ?.：nullの場合は何もしないって意味らしい
+        selectRow?.Enable();
         selectCol?.Enable();
         move?.Enable();
     }
@@ -175,45 +229,54 @@ public class PuzzleSystem : MonoBehaviour
     // -------------------------
     // 行を左にスライド
     void SlideRowLeft(int r)
+{
+    int w = puzzle[0].Count;
+
+    // 画面外に飛ばす（左へ）
+    GameObject firstObj = views[r, 0];
+    if (firstObj != null)
+        firstObj.transform.localPosition = OffscreenLeft(r);
+
+    // データ入れ替え
+    var list = puzzle[r];
+    int first = list[0];
+    for (int i = 0; i < w - 1; i++)
     {
-        var list = puzzle[r];
-        int first = list[0];
-
-        for (int i = 0; i < list.Count - 1; ++i)
-            list[i] = list[i + 1];
-
-        list[list.Count - 1] = first;
-
-        // viewsの方も移動させる
-        GameObject firstObj = views[r, 0];
-        int w = puzzle[0].Count;
-        for (int x = 0; x < w - 1; ++x)
-        {
-            views[r, x] = views[r, x + 1];
-        }
-        views[r, w - 1] = firstObj;
+        list[i] = list[i + 1];
+        views[r, i] = views[r, i + 1];
     }
+
+    list[w - 1] = first;
+    views[r, w - 1] = firstObj;
+
+    // 新しい位置のピースを画面外右に置く
+    if (firstObj != null)
+        firstObj.transform.localPosition = OffscreenRight(r);
+}
 
     // 行を右にスライド
     void SlideRowRight(int r)
+{
+    int w = puzzle[0].Count;
+
+    GameObject lastObj = views[r, w - 1];
+    if (lastObj != null)
+        lastObj.transform.localPosition = OffscreenRight(r);
+
+    var list = puzzle[r];
+    int last = list[w - 1];
+    for (int i = w - 1; i > 0; i--)
     {
-        var list = puzzle[r];
-        int last = list[list.Count - 1];
-
-        for (int i = list.Count - 1; i > 0; --i)
-            list[i] = list[i - 1];
-
-        list[0] = last;
-
-        // viewsの方も
-        int w = puzzle[0].Count;
-        GameObject lastObj = views[r, w - 1];
-        for (int x = w - 1; x > 0; --x)
-        {
-            views[r, x] = views[r, x - 1];
-        }
-        views[r, 0] = lastObj;
+        list[i] = list[i - 1];
+        views[r, i] = views[r, i - 1];
     }
+
+    list[0] = last;
+    views[r, 0] = lastObj;
+
+    if (lastObj != null)
+        lastObj.transform.localPosition = OffscreenLeft(r);
+}
 
     // 列を上にスライド
     void SlideColumnUp(int c)
@@ -258,18 +321,7 @@ public class PuzzleSystem : MonoBehaviour
     // 見た目の更新
     void UpdateView()
     {
-        int h = puzzle.Count;
-        int w = puzzle[0].Count;
-
-        for (int y = 0; y < h; ++y)
-        {
-            for (int x = 0; x < w; ++x)
-            {
-                int type = puzzle[y][x];
-
-                views[y, x].transform.localPosition = GridToWorld(x, y);
-            }
-        }
+        isAnimating = true;
     }
 
     // 3つ揃いを処理するメイン関数
@@ -386,8 +438,11 @@ public class PuzzleSystem : MonoBehaviour
     //空いた場所をランダムに補充
     void Refill()
     {
+        
         int h = puzzle.Count;
         int w = puzzle[0].Count;
+
+        
 
         for (int y = 0; y < h; y++)
         {
@@ -401,6 +456,7 @@ public class PuzzleSystem : MonoBehaviour
                     GameObject obj = Instantiate(dropPrefabs[type], transform);
                     obj.transform.localPosition = GridToWorld(x, y);
                     views[y, x] = obj;
+                    obj.transform.localPosition = OffscreenAbove(x);
                 }
             }
         }
