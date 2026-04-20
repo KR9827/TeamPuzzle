@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,6 +9,9 @@ public class PuzzleSystem : MonoBehaviour
     public GameObject[] rowPrefabs;
     public GameObject[] colPrefabs;
     public float cellSize = 2f;
+
+    public Material glowMaterial;
+    public Material normalMaterial;
 
     List<List<int>> puzzle;
     GameObject[,] views;
@@ -29,6 +33,11 @@ public class PuzzleSystem : MonoBehaviour
     Vector3 OffscreenAbove(int x)
     {
         return GridToWorld(x, -1) + new Vector2(0, cellSize * 2);
+    }
+
+    Vector3 OffscreenBelow(int x)
+    {
+        return GridToWorld(x, 6) + new Vector2(0, -cellSize * 2);
     }
 
     Vector3 OffscreenLeft(int y)
@@ -221,7 +230,8 @@ public class PuzzleSystem : MonoBehaviour
         else if (dir.y < 0) SlideColumnDown(col);
 
         UpdateView();
-        CheckAndResolve();
+    //    CheckAndResolve();
+        StartCoroutine(CheckAndResolve());
     }
 
     // -------------------------
@@ -229,93 +239,109 @@ public class PuzzleSystem : MonoBehaviour
     // -------------------------
     // 行を左にスライド
     void SlideRowLeft(int r)
-{
-    int w = puzzle[0].Count;
-
-    // 画面外に飛ばす（左へ）
-    GameObject firstObj = views[r, 0];
-    if (firstObj != null)
-        firstObj.transform.localPosition = OffscreenLeft(r);
-
-    // データ入れ替え
-    var list = puzzle[r];
-    int first = list[0];
-    for (int i = 0; i < w - 1; i++)
     {
-        list[i] = list[i + 1];
-        views[r, i] = views[r, i + 1];
+        int w = puzzle[0].Count;
+
+        // 一番上のピースを画面外左へ飛ばす
+        GameObject firstObj = views[r, 0];
+        if (firstObj != null)
+            firstObj.transform.localPosition = OffscreenLeft(r);
+
+        // データ入れ替え
+        var list = puzzle[r];
+        int first = list[0];
+        for (int i = 0; i < w - 1; i++)
+        {
+            list[i] = list[i + 1];
+            views[r, i] = views[r, i + 1];
+        }
+
+        list[w - 1] = first;
+        views[r, w - 1] = firstObj;
+
+        // 新しい位置のピースを画面外右に置く
+        if (firstObj != null)
+            firstObj.transform.localPosition = OffscreenRight(r);
     }
-
-    list[w - 1] = first;
-    views[r, w - 1] = firstObj;
-
-    // 新しい位置のピースを画面外右に置く
-    if (firstObj != null)
-        firstObj.transform.localPosition = OffscreenRight(r);
-}
 
     // 行を右にスライド
     void SlideRowRight(int r)
-{
-    int w = puzzle[0].Count;
-
-    GameObject lastObj = views[r, w - 1];
-    if (lastObj != null)
-        lastObj.transform.localPosition = OffscreenRight(r);
-
-    var list = puzzle[r];
-    int last = list[w - 1];
-    for (int i = w - 1; i > 0; i--)
     {
-        list[i] = list[i - 1];
-        views[r, i] = views[r, i - 1];
+        int w = puzzle[0].Count;
+
+        // 一番上のピースを画面外右へ飛ばす
+        GameObject lastObj = views[r, w - 1];
+        if (lastObj != null)
+            lastObj.transform.localPosition = OffscreenRight(r);
+
+        // データ入れ替え
+        var list = puzzle[r];
+        int last = list[w - 1];
+        for (int i = w - 1; i > 0; i--)
+        {
+            list[i] = list[i - 1];
+            views[r, i] = views[r, i - 1];
+        }
+
+        list[0] = last;
+        views[r, 0] = lastObj;
+
+        // 新しい位置に来るピースを画面外左に置く
+        if (lastObj != null)
+            lastObj.transform.localPosition = OffscreenLeft(r);
     }
-
-    list[0] = last;
-    views[r, 0] = lastObj;
-
-    if (lastObj != null)
-        lastObj.transform.localPosition = OffscreenLeft(r);
-}
 
     // 列を上にスライド
     void SlideColumnUp(int c)
     {
         int h = puzzle.Count;
-        int first = puzzle[0][c];
 
-        for (int j = 0; j < h - 1; ++j)
-            puzzle[j][c] = puzzle[j + 1][c];
+        // 一番上のピースを画面外上へ飛ばす
+        GameObject firstObj = views[0, c];
+        if (firstObj != null)
+            firstObj.transform.localPosition = OffscreenAbove(c);
+
+        // データ入れ替え
+        int first = puzzle[0][c];
+        for (int y = 0; y < h - 1; y++)
+        {
+            puzzle[y][c] = puzzle[y + 1][c];
+            views[y, c] = views[y + 1, c]; 
+        }
 
         puzzle[h - 1][c] = first;
-
-        // viewsの方も
-        GameObject firstObj = views[0, c];
-        for (int y = 0; y < h - 1; ++y)
-        {
-            views[y, c] = views[y + 1, c];
-        }
         views[h - 1, c] = firstObj;
+
+        // 新しい位置に来るピースを画面外下に置く
+        if (firstObj != null)
+            firstObj.transform.localPosition = OffscreenBelow(c);
     }
+
 
         // 列を下にスライド
     void SlideColumnDown(int c)
     {
         int h = puzzle.Count;
-        int last = puzzle[h - 1][c];
 
-        for (int j = h - 1; j > 0; --j)
-            puzzle[j][c] = puzzle[j - 1][c];
-
-        puzzle[0][c] = last;
-
-        // viewsの方も
+        // 一番下のピースを画面外下へ飛ばす
         GameObject lastObj = views[h - 1, c];
-        for (int y = h - 1; y > 0; --y)
+        if (lastObj != null)
+            lastObj.transform.localPosition = OffscreenBelow(c);
+
+        // データ入れ替え
+        int last = puzzle[h - 1][c];
+        for (int y = h - 1; y > 0; y--)
         {
+            puzzle[y][c] = puzzle[y - 1][c];
             views[y, c] = views[y - 1, c];
         }
+
+        puzzle[0][c] = last;
         views[0, c] = lastObj;
+
+        // 新しい位置に来るピースを画面外上に置く
+        if (lastObj != null)
+            lastObj.transform.localPosition = OffscreenAbove(c);
     }
 
     // 見た目の更新
@@ -325,6 +351,7 @@ public class PuzzleSystem : MonoBehaviour
     }
 
     // 3つ揃いを処理するメイン関数
+    /*
     void CheckAndResolve()
     {
         while (true)
@@ -335,6 +362,31 @@ public class PuzzleSystem : MonoBehaviour
 
             ClearMatches(matches);
             ApplyGravity();
+            Refill();
+            UpdateView();
+        }
+    }
+    */
+
+    IEnumerator CheckAndResolve()
+    {
+        while (true)
+        {
+            var matches = FindMatches();
+            if (matches.Count == 0)
+                break;
+
+            // 0.2秒間発光してから消す
+            yield return StartCoroutine(GlowMatches(matches, 0.2f));
+            ClearMatches(matches);
+
+            // 0.2秒待ってから落とす
+            yield return new WaitForSeconds(0.2f);
+            ApplyGravity();
+            UpdateView();
+
+            // 0.2秒待ってから補充
+            // yield return new WaitForSeconds(0.2f);
             Refill();
             UpdateView();
         }
@@ -388,6 +440,37 @@ public class PuzzleSystem : MonoBehaviour
         }
 
         return result;
+    }
+
+    // 発光コルーチン
+    IEnumerator GlowMatches(List<Vector2Int> matches, float duration)
+    {
+        // 発光開始
+        foreach (var pos in matches)
+        {
+            var obj = views[pos.y, pos.x];
+            if (obj != null)
+            {
+                var sr = obj.GetComponent<SpriteRenderer>();
+                if (sr != null)
+                    sr.material = glowMaterial;
+            }
+        }
+
+        // duration 秒待つ
+        yield return new WaitForSeconds(duration);
+
+        // 発光解除（元に戻す）
+        foreach (var pos in matches)
+        {
+            var obj = views[pos.y, pos.x];
+            if (obj != null)
+            {
+                var sr = obj.GetComponent<SpriteRenderer>();
+                if (sr != null)
+                    sr.material = normalMaterial;
+            }
+        }
     }
 
     // 揃った場所を消す
@@ -462,105 +545,3 @@ public class PuzzleSystem : MonoBehaviour
         }
     }
 }
-
-
-
-/*
-    void Update()
-    {
-        int h = puzzle.Count;
-        int w = puzzle[0].Count;
-
-        //---------------------------
-        //InputSystemに変える
-        //---------------------------
-        
-        // 行選択
-        //if (Input.GetKeyDown(KeyCode.Q))
-        //{
-        //    row = (row + 1) % h;
-        //}
-//
-        //// 列選択
-        //if (Input.GetKeyDown(KeyCode.E))
-        //{
-        //    col = (col + 1) % w;
-        //}
-//
-        //// 選択された行を左に移動
-        //if (Input.GetKeyDown(KeyCode.A))
-        //{
-        //    SlideRowLeft(row);
-        //}
-        //// 選択された行を右に移動
-        //else if (Input.GetKeyDown(KeyCode.D))
-        //{
-        //    SlideRowRight(row);
-        //}
-//
-        //// 選択された行を上に移動
-        //if (Input.GetKeyDown(KeyCode.W))
-        //{
-        //    SlideColumUp(col);
-        //}
-        //// 選択された行を下に移動
-        //else if (Input.GetKeyDown(KeyCode.S))
-        //{
-        //    SlideColumDown(col);
-        //}
-
-    }
-
-    void SlideRowLeft(int r)
-    {
-        var list = puzzle[r];
-        int first = list[0];
-
-        for (int i = 0; i < list.Count - 1; ++i)
-        {
-            list[i] = list[i + 1];
-        }
-
-        list[list.Count - 1] = first;
-    }
-
-    void SlideRowRight(int r)
-    {
-        var list = puzzle[r];
-        int last = list[list.Count - 1];
-
-        for (int i = list.Count - 1; i > 0; --i)
-        {
-            list[i] = list[i - 1];
-        }
-
-        list[0] = last;
-    }
-
-    void SlideColumUp(int c)
-    {
-        int h = puzzle.Count;
-        int first = puzzle[0][c];
-
-        for (int y = 0; y < h - 1; ++y)
-        {
-            puzzle[y][c] = puzzle[y + 1][c];
-        }
-
-        puzzle[h - 1][c] = first;
-    }
-
-    void SlideColumDown(int c)
-    {
-        int h = puzzle.Count;
-        int last = puzzle[h - 1][c];
-
-        for (int y = h - 1; y > 0; --y)
-        {
-            puzzle[y][c] = puzzle[y - 1][c];
-        }
-
-        puzzle[0][c] = last;
-    }
-}
-*/
