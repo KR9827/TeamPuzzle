@@ -4992,7 +4992,7 @@ PrefabInstance:
       objectReference: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
     - target: {fileID: 2428119275438095502, guid: 40f2cdbc16ed3d44fa93f03eea6a1fe6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.41
+      value: -5.41
       objectReference: {fileID: 0}
     - target: {fileID: 2428119275438095502, guid: 40f2cdbc16ed3d44fa93f03eea6a1fe6, type: 3}
       propertyPath: m_LocalPosition.y
