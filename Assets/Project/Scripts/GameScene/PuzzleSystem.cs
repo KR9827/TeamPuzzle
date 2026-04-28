@@ -37,7 +37,7 @@ public class PuzzleSystem : MonoBehaviour
 
     Vector3 OffscreenBelow(int x)
     {
-        return GridToWorld(x, 6) + new Vector2(0, -cellSize * 2);
+        return GridToWorld(x, 5) + new Vector2(0, -cellSize * 2);
     }
 
     Vector3 OffscreenLeft(int y)
@@ -103,7 +103,6 @@ public class PuzzleSystem : MonoBehaviour
             new List<int>{4, 1, 0, 3, 2, 5},
             new List<int>{3, 0, 4, 1, 2, 5},
             new List<int>{0, 1, 3, 2, 4, 5},
-            new List<int>{5, 2, 0, 4, 1, 3},
         };
 
         int h = puzzle.Count;
@@ -160,14 +159,14 @@ public class PuzzleSystem : MonoBehaviour
     // グリッド座標をワールド座標に変換
     Vector2 GridToWorld(int x, int y)
     {
-        return new Vector2(x * cellSize, -y * cellSize);
+        return new Vector2(x * cellSize, -(y + 1f) * cellSize);
     }
 
     // 行選択
     public void OnSelectRow(InputAction.CallbackContext ctx)
     {
         int value = int.Parse(ctx.control.displayName) - 1;
-        row = Mathf.Clamp(value, 0, 5);
+        row = Mathf.Clamp(value, 0, 4);
 
         Debug.Log($"Row Selected: {row}");
         UpdateRowHighlight();
