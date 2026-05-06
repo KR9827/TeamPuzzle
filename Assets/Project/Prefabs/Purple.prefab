@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5977609139603177441}
   - component: {fileID: 406193192790069498}
   m_Layer: 0
-  m_Name: Brown
+  m_Name: Purple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
