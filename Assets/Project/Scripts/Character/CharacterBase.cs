@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class CharacterBase : MonoBehaviour
 {
+    public CharacterData Data;
+
     // 基本
     public int Id;
     public string Name;
@@ -20,11 +22,20 @@ public class CharacterBase : MonoBehaviour
     public bool IsAlive;
 
     // 初期化関数
-    public void Initialize(int maxHP, int attack)
+    public void Initialize(CharacterData data)
     {
-        MaxHP = maxHP;
-        CurrentHP = maxHP;
-        Attack = attack;
+        Data = data;
+
+        Id = data.Id;
+        Name = data.CharacterName;
+
+        MaxHP = data.MaxHP;
+        CurrentHP = MaxHP;
+        Attack = data.Attack;
+        HealingPower = data.HealingPower;
+
+        ActiveSkill = data.ActiveSkill;
+        PassiveSkill = data.PassiveSkill;
 
         IsAlive = true;
     }
