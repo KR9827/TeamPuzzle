@@ -18,6 +18,10 @@ public class CharacterBase : MonoBehaviour
     public SkillData ActiveSkill;
     public SkillData PassiveSkill;
 
+    // 属性
+    public int MainElementType;
+    public int SubElementType;
+
     // 状態
     public bool IsAlive;
 
@@ -36,6 +40,9 @@ public class CharacterBase : MonoBehaviour
 
         ActiveSkill = data.ActiveSkill;
         PassiveSkill = data.PassiveSkill;
+
+        MainElementType = data.MainElementType;
+        SubElementType = data.SubElementType;
 
         IsAlive = true;
     }
