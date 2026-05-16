@@ -21,4 +21,8 @@ public class CharacterData : ScriptableObject
     public Sprite CharacterBattleSprite;
     public Sprite CharacterIconSprite;
     public Sprite CharacterCutinSprite;
+
+    // 属性（0：赤、1：青、2：緑、3：黄色、4：紫、5：回復、6：なし）
+    public int MainElementType;
+    public int SubElementType;
 }
