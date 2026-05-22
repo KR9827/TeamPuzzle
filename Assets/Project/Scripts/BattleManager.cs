@@ -123,14 +123,23 @@ public class BattleManager : MonoBehaviour
 
         if (IsAllDead(enemyTeam))
         {
-            isBattleOver = true;
-            Debug.Log("勝ち");
+            EndBattle(true);
         }
         else if (IsAllDead(playerTeam))
         {
-            isBattleOver = true;
-            Debug.Log("負け");
+            EndBattle(false);
         }
+    }
+
+    /// <summary>
+    /// 戦闘終了処理
+    /// </summary>
+    /// <param name="isWin"> 勝敗判定フラグ </param>
+    private void EndBattle(bool isWin)
+    {
+        isBattleOver = true;
+        GameManager.Instance.IsWin = isWin;
+        GameManager.Instance.ChangeScene("ResultScene");
     }
 
     // ヘルパー関数
