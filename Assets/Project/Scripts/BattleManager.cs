@@ -70,10 +70,16 @@ public class BattleManager : MonoBehaviour
 
             // ターゲット（生存している最初のプレイヤー）を選定
             CharacterBase targetPlayer = GetFirstAliveCharacter(playerTeam);
-            if (targetPlayer == null) break;
+            if (targetPlayer == null)
+            {
+                Debug.Log("[BattleManager] プレイヤー全滅 → 敵攻撃中断");
+                break;
+            }
 
-            Debug.Log($"{enemy.Name}がこちらを攻撃！");
+            Debug.Log($"[BattleManager] {enemy.Name} が {targetPlayer.Name} を攻撃！");
             enemy.AttackTarget(targetPlayer, 0);
+
+            Debug.Log($"[BattleManager] → {targetPlayer.Name} の残りHP: {targetPlayer.CurrentHP}");
         }
 
         // 攻撃後の生存チェック
@@ -87,29 +93,46 @@ public class BattleManager : MonoBehaviour
     /// <param name="currentCombo">　今のコンボ数　</param>
     public void OnDropCleared(int clearedType, int currentCombo)
     {
-        if (isBattleOver) return;
+        if (isBattleOver)
+        {
+            Debug.Log("[BattleManager] 戦闘終了済み → 攻撃無効");
+            return;
+        }
+
+        Debug.Log($"[BattleManager] パズルから通知: 属性={clearedType}, コンボ={currentCombo}");
 
         // 消えたドロップの属性と一致する、生存しているプレイヤーキャラを探す
         List<CharacterBase> attackers = playerTeam.FindAll(c => c != null && c.IsAlive && (c.MainElementType | c.SubElementType) == clearedType);
+        Debug.Log($"[BattleManager] 属性一致キャラ数: {attackers.Count}");
 
-        if (attackers.Count == 0) return;
-
-        // コンボ倍率の計算（ここで？）
-        float comboMultiplier = currentCombo / 10.0f;           // 仮
+        if (attackers.Count == 0)
+        {
+            Debug.Log("[BattleManager] 一致キャラなし → 攻撃なし");
+            return;
+        }
 
         // ターゲットの選定（生存している最初の敵を狙う）
         CharacterBase targetEnemy = GetFirstAliveCharacter(enemyTeam);
-        if (targetEnemy == null) return;
+        if (targetEnemy == null)
+        {
+            Debug.Log("[BattleManager] 敵全滅 → 攻撃不要");
+            return;
+        }
+        Debug.Log($"[BattleManager] 攻撃対象: {targetEnemy.Name}");
+
+        // コンボ倍率の計算（ここで？）
+        float comboMultiplier = currentCombo / 10.0f;           // 仮
+        Debug.Log($"[BattleManager] コンボ倍率: {comboMultiplier}");
 
         // 一致したキャラが一斉に攻撃
         foreach (var player in attackers)
         {
             int bonus = Mathf.RoundToInt(player.Attack * comboMultiplier);      // 仮
+            Debug.Log($"[BattleManager] {player.Name} が攻撃！ 基本攻撃力={player.Attack}, ボーナス={bonus}");                              
             player.AttackTarget(targetEnemy, bonus);
 
-            Debug.Log($"{currentCombo}Combo {player.Name}の攻撃 {targetEnemy.Name}にダメージ");
+            Debug.Log($"[BattleManager] → {targetEnemy.Name} の残りHP: {targetEnemy.CurrentHP}");
         }
-
         // 攻撃のたびに勝敗をチェック
         CheckBattleResult();
     }
