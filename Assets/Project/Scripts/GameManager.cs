@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
+    public bool IsWin;                      // 戦闘結果
 
     private void Awake()
     {
@@ -25,9 +26,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    // パーティー編成
+    // パーティー編成（おいおい）
 
-    // 戦闘結果の受け流し
-
-    // BGM管理
+    // BGM管理（おいおい）
 }
