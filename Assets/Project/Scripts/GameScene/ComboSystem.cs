@@ -6,11 +6,11 @@ public class ComboSystem : MonoBehaviour
     [SerializeField] float comboLimit = 1f;
     [SerializeField] TextMeshProUGUI comboText;
 
-    public SlotSystem slotSystem;
-
     private int combo = 0;
     private float lastClearTime = -999f;
     private CanvasGroup canvasGroup;
+
+    public int CurrentCombo => combo;
 
     void Start()
     {
@@ -32,7 +32,6 @@ public class ComboSystem : MonoBehaviour
         {
             combo = 0;
             canvasGroup.alpha = 0f;
-            slotSystem.ConsumeStoredDrops();
         }
         else
         {
@@ -41,17 +40,23 @@ public class ComboSystem : MonoBehaviour
     }
 
     public void OnMatch()
+{
+    float now = Time.time;
+
+    if (now - lastClearTime <= comboLimit)
     {
-        float now = Time.time;
-
-        if (now - lastClearTime <= comboLimit)
-            combo++;
-        else
-            combo = 1;
-
-        lastClearTime = now;
-
-        comboText.text = combo + " Combo!";
-        canvasGroup.alpha = 1f;
+        combo++;
+        Debug.Log($"[ComboSystem] コンボ継続 → {combo}");
     }
+    else
+    {
+        combo = 1;
+        Debug.Log("[ComboSystem] コンボリセット → 1");
+    }
+
+    lastClearTime = now;
+
+    comboText.text = combo + " Combo!";
+    canvasGroup.alpha = 1f;
+}
 }

@@ -60,12 +60,23 @@ public class CharacterBase : MonoBehaviour
     // ダメージを食らってHPを減らす関数
     public void TakeDamage(int damage)
     {
-        if (!IsAlive) return;
+        if (!IsAlive)
+        {
+            Debug.Log($"[CharacterBase] {Name} はすでに死亡しているためダメージ無効");
+            return;
+        }
+
+        Debug.Log($"[CharacterBase] {Name} が {damage} ダメージを受けた！");
 
         CurrentHP -= damage;
 
+        if (CurrentHP < 0) CurrentHP = 0;
+
+        Debug.Log($"[CharacterBase] {Name} の現在HP: {CurrentHP}");
+
         CheckAlive();
     }
+
 
     // 回復したらHPを増やす関数
     public void Heal(int amount)
@@ -102,6 +113,7 @@ public class CharacterBase : MonoBehaviour
         {
             CurrentHP = 0;
             IsAlive = false;
+            Debug.Log($"[CharacterBase] {Name} が倒れた！");
         }
     }
 }
