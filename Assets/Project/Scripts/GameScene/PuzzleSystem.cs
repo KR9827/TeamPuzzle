@@ -9,7 +9,7 @@ public class PuzzleSystem : MonoBehaviour
 
     [Header("References")]
     public ComboSystem comboSystem;
-    public SlotSystem slotSystem;
+    public BattleManager battleManager;
 
     [Header("Board Settings")]
     public float cellSize = 2f;
@@ -165,25 +165,46 @@ public class PuzzleSystem : MonoBehaviour
     // マッチ処理
     // -------------------------
     public IEnumerator CheckAndResolve()
+{
+    while (true)
     {
-        while (true)
+        var matches = FindMatches();
+        if (matches.Count == 0)
         {
-            var matches = FindMatches();
-            if (matches.Count == 0)
-                break;
-
-            int type = puzzle[matches[0].y][matches[0].x]; // 揃った色の代表
-            slotSystem.AddSlot(type);
-            comboSystem.OnMatch();
-
-            ClearMatches(matches);
-            yield return new WaitForSeconds(0.2f);
-
-            ApplyGravity();
-            Refill();
-            UpdateView();
+            Debug.Log("[PuzzleSystem] マッチなし → 処理終了");
+            break;
         }
+
+        Debug.Log($"[PuzzleSystem] マッチ発見！ 個数: {matches.Count}");
+
+        // 揃った色の代表
+        int clearedType = puzzle[matches[0].y][matches[0].x];
+        Debug.Log($"[PuzzleSystem] 揃った属性: {clearedType}");
+
+        // コンボ更新
+        comboSystem.OnMatch();
+        Debug.Log($"[PuzzleSystem] 現在コンボ: {comboSystem.CurrentCombo}");
+
+        // BattleManager に通知
+        Debug.Log("[PuzzleSystem] BattleManager.OnDropCleared() を呼び出し");
+        battleManager.OnDropCleared(clearedType, comboSystem.CurrentCombo);
+
+        // 消去
+        Debug.Log("[PuzzleSystem] ドロップ消去開始");
+        ClearMatches(matches);
+        yield return new WaitForSeconds(0.2f);
+
+        Debug.Log("[PuzzleSystem] 重力処理");
+        ApplyGravity();
+
+        Debug.Log("[PuzzleSystem] 補充処理");
+        Refill();
+
+        Debug.Log("[PuzzleSystem] View更新");
+        UpdateView();
     }
+}
+
 
     List<Vector2Int> FindMatches()
     {
