@@ -232,7 +232,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.46, y: 0}
+  m_AnchoredPosition: {x: 0, y: 1}
   m_SizeDelta: {x: 10.8047, y: 1.9839}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &894980171
@@ -345,7 +345,7 @@ GameObject:
   m_Component:
   - component: {fileID: 924574686}
   - component: {fileID: 924574688}
-  - component: {fileID: 924574687}
+  - component: {fileID: 924574689}
   m_Layer: 0
   m_Name: resultManager
   m_TagString: Untagged
@@ -368,7 +368,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &924574687
+--- !u!114 &924574688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924574685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d7d5eac2cd13d34dad4fbf13d71824a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResultScene
+  gameManager: {fileID: 0}
+  resultText: {fileID: 1834738688}
+--- !u!114 &924574689
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -395,9 +409,10 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: Puzzle
+  m_DefaultActionMap: 9915611a-3b9a-4677-9d2e-4f77c77021a8
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!114 &924574688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -456,6 +471,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1786471866
 GameObject:
   m_ObjectHideFlags: 0
@@ -693,7 +710,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.46, y: -2.36}
+  m_AnchoredPosition: {x: 0, y: -2}
   m_SizeDelta: {x: 10.8047, y: 1.9839}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1918866674
@@ -929,8 +946,15 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1918866677}
+<<<<<<< Updated upstream
   - {fileID: 1384924091}
   - {fileID: 2030425888}
   - {fileID: 1786471870}
   - {fileID: 766444710}
   - {fileID: 924574686}
+=======
+  - {fileID: 924574686}
+  - {fileID: 2030425888}
+  - {fileID: 1786471870}
+  - {fileID: 766444710}
+>>>>>>> Stashed changes

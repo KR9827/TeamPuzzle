@@ -7,18 +7,18 @@
             "id": "947cfb74-ae91-46a7-af97-fc0efd7a23cc",
             "actions": [
                 {
-                    "name": "selectRow",
+                    "name": "selectCol",
                     "type": "Button",
-                    "id": "b0e0632c-66a5-41de-bd10-c99b84948eb7",
+                    "id": "9116ca5c-ffd8-451a-bfc9-bc20372d763b",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "selectCol",
+                    "name": "selectRow",
                     "type": "Button",
-                    "id": "9116ca5c-ffd8-451a-bfc9-bc20372d763b",
+                    "id": "b0e0632c-66a5-41de-bd10-c99b84948eb7",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -239,6 +239,45 @@
                     "processors": "",
                     "groups": "",
                     "action": "decision",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "UI",
+            "id": "9915611a-3b9a-4677-9d2e-4f77c77021a8",
+            "actions": [
+                {
+                    "name": "Decision",
+                    "type": "Button",
+                    "id": "de11fb7e-12b8-4ff0-a990-b36f5bbdc27c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "75c9a748-6bdc-42fb-95d9-51347171fc6f",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Decision",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "87ef9eaa-8188-47a8-ad68-6d787ba50925",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Decision",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

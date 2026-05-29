@@ -29,10 +29,11 @@ public class ResultScene : MonoBehaviour
     {
         if (val.isPressed)
         {
+<<<<<<< Updated upstream
             Debug.Log("�X�y�[�X����");
+=======
+>>>>>>> Stashed changes
             GameManager.Instance.ChangeScene("TitleScene");
         }
     }
-
-
 }
