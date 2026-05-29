@@ -25,6 +25,15 @@ public class CharacterBase : MonoBehaviour
     // 状態
     public bool IsAlive;
 
+    [Header("UI")]
+    public TMPro.TextMeshProUGUI atkText; // 攻撃力表示用
+    public TMPro.TextMeshProUGUI skillText; // スキルカウント表示用
+    public TMPro.TextMeshProUGUI hpText;  // HP表示用
+    public Transform hpBar;          // HPバー
+    
+
+    private float hpBarMaxScaleX = 1.296f;
+
     // 初期化関数
     public void Initialize(CharacterData data)
     {
@@ -45,6 +54,8 @@ public class CharacterBase : MonoBehaviour
         SubElementType = data.SubElementType;
 
         IsAlive = true;
+
+        UpdateHPUI(); // ★
     }
 
     // スキルを使う関数
@@ -75,7 +86,36 @@ public class CharacterBase : MonoBehaviour
         Debug.Log($"[CharacterBase] {Name} の現在HP: {CurrentHP}");
 
         CheckAlive();
+
+        UpdateHPUI(); // ★
     }
+
+
+
+    private void UpdateHPUI() // ★
+    {
+        // ATKテキスト更新
+        if (atkText != null)
+            atkText.text = $"ATK: {Attack}";
+        // スキルカウントテキスト更新
+        if (skillText != null){ // 仮
+        }
+        // HPテキスト更新
+        if (hpText != null)
+            hpText.text = $"HP: {CurrentHP}";
+
+        // HPバー更新（左端固定で縮む）
+        if (hpBar != null)
+        {
+            float ratio = (float)CurrentHP / MaxHP;
+            float newScaleX = hpBarMaxScaleX * ratio;
+
+            Vector3 s = hpBar.localScale;
+            s.x = newScaleX;
+            hpBar.localScale = s;
+        }
+    }
+
 
 
     // 回復したらHPを増やす関数
@@ -88,6 +128,8 @@ public class CharacterBase : MonoBehaviour
         if (CurrentHP > MaxHP)
         {
             CurrentHP = MaxHP;
+
+            UpdateHPUI(); // ★
         }
     }
 
@@ -114,6 +156,11 @@ public class CharacterBase : MonoBehaviour
             CurrentHP = 0;
             IsAlive = false;
             Debug.Log($"[CharacterBase] {Name} が倒れた！");
-        }
+
+            // ★ 画面上から消す
+            var sr = GetComponent<SpriteRenderer>();
+            if (sr != null)
+                sr.enabled = false;
+    }
     }
 }

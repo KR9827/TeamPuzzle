@@ -30,6 +30,16 @@ public class BattleManager : MonoBehaviour
     {
         // ゲーム開始時はタイマーをリセットする
         enemyAttackTimer = attackIntervalSeconds;
+
+        foreach (var enemy in enemyTeam)// ★
+        {
+            enemy.Initialize(enemy.Data);
+        }
+        
+        foreach (var player in playerTeam)// ★
+        {
+            player.Initialize(player.Data);
+        }
     }
 
     private void Update()
@@ -91,8 +101,9 @@ public class BattleManager : MonoBehaviour
     /// </summary>
     /// <param name="clearedType">　消えたドロップの属性　</param>
     /// <param name="currentCombo">　今のコンボ数　</param>
-    public void OnDropCleared(int clearedType, int currentCombo)
+    public void OnDropCleared(int clearedType, int currentCombo) // ★
     {
+        /*
         if (isBattleOver)
         {
             Debug.Log("[BattleManager] 戦闘終了済み → 攻撃無効");
@@ -134,6 +145,28 @@ public class BattleManager : MonoBehaviour
             Debug.Log($"[BattleManager] → {targetEnemy.Name} の残りHP: {targetEnemy.CurrentHP}");
         }
         // 攻撃のたびに勝敗をチェック
+        CheckBattleResult();
+        */
+        Debug.Log($"[BattleManager] OnDropCleared 呼び出し: type={clearedType}, combo={currentCombo}");
+
+        if (isBattleOver)
+        {
+            Debug.Log("[BattleManager] 戦闘終了済み → 攻撃無効");
+            return;
+        }
+
+        CharacterBase targetEnemy = GetFirstAliveCharacter(enemyTeam);
+        if (targetEnemy == null)
+        {
+            Debug.Log("[BattleManager] 敵がいない or 全員死亡 → 攻撃なし");
+            return;
+        }
+
+        int damage = 10;
+        Debug.Log($"[BattleManager] {targetEnemy.Name} に {damage} ダメージを与える");
+
+        targetEnemy.TakeDamage(damage);
+
         CheckBattleResult();
     }
 

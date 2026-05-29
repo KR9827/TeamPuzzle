@@ -171,36 +171,36 @@ public class PuzzleSystem : MonoBehaviour
         var matches = FindMatches();
         if (matches.Count == 0)
         {
-            Debug.Log("[PuzzleSystem] マッチなし → 処理終了");
+            //Debug.Log("[PuzzleSystem] マッチなし → 処理終了");
             break;
         }
 
-        Debug.Log($"[PuzzleSystem] マッチ発見！ 個数: {matches.Count}");
+        //Debug.Log($"[PuzzleSystem] マッチ発見！ 個数: {matches.Count}");
 
         // 揃った色の代表
         int clearedType = puzzle[matches[0].y][matches[0].x];
-        Debug.Log($"[PuzzleSystem] 揃った属性: {clearedType}");
+        //Debug.Log($"[PuzzleSystem] 揃った属性: {clearedType}");
 
         // コンボ更新
         comboSystem.OnMatch();
-        Debug.Log($"[PuzzleSystem] 現在コンボ: {comboSystem.CurrentCombo}");
+        //Debug.Log($"[PuzzleSystem] 現在コンボ: {comboSystem.CurrentCombo}");
 
         // BattleManager に通知
         Debug.Log("[PuzzleSystem] BattleManager.OnDropCleared() を呼び出し");
         battleManager.OnDropCleared(clearedType, comboSystem.CurrentCombo);
 
         // 消去
-        Debug.Log("[PuzzleSystem] ドロップ消去開始");
+        //Debug.Log("[PuzzleSystem] ドロップ消去開始");
         ClearMatches(matches);
         yield return new WaitForSeconds(0.2f);
 
-        Debug.Log("[PuzzleSystem] 重力処理");
+        //Debug.Log("[PuzzleSystem] 重力処理");
         ApplyGravity();
 
-        Debug.Log("[PuzzleSystem] 補充処理");
+        //Debug.Log("[PuzzleSystem] 補充処理");
         Refill();
 
-        Debug.Log("[PuzzleSystem] View更新");
+        //Debug.Log("[PuzzleSystem] View更新");
         UpdateView();
     }
 }
