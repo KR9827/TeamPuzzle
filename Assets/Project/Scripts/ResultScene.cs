@@ -4,32 +4,32 @@ using UnityEngine.InputSystem;
 
 public class ResultScene : MonoBehaviour
 {
-    [SerializeField] GameManager gameManager;
     [SerializeField] TextMeshProUGUI resultText;
 
     void Start()
     {
+        Debug.Log(GameManager.Instance.IsWin);
 
-        if (gameManager.IsWin == true)
+        if (GameManager.Instance.IsWin == true)
         {
-            resultText.text = "Ÿ—˜II";
+            resultText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½Iï¿½I";
         }
         else
         {
-            resultText.text = "”s–kII";
+            resultText.text = "ï¿½sï¿½kï¿½Iï¿½I";
         }
     }
 
     void Update()
     {
-       
+        
     }
 
     void OnDecision(InputValue val)
     {
         if (val.isPressed)
         {
-            Debug.Log("ƒXƒy[ƒX“ü—Í");
+            Debug.Log("ï¿½Xï¿½yï¿½[ï¿½Xï¿½ï¿½ï¿½ï¿½");
             GameManager.Instance.ChangeScene("TitleScene");
         }
     }
