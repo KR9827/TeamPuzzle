@@ -43,9 +43,6 @@ public class PuzzleController : MonoBehaviour
         move?.Disable();
     }
 
-    // -------------------------
-    // 行選択
-    // -------------------------
     void OnSelectRow(InputAction.CallbackContext ctx)
     {
         int value = int.Parse(ctx.control.displayName) - 1;
@@ -53,9 +50,6 @@ public class PuzzleController : MonoBehaviour
         UpdateRowHighlight();
     }
 
-    // -------------------------
-    // 列選択
-    // -------------------------
     void OnSelectCol(InputAction.CallbackContext ctx)
     {
         string key = ctx.control.displayName.ToLower();
@@ -68,9 +62,6 @@ public class PuzzleController : MonoBehaviour
         UpdateColHighlight();
     }
 
-    // -------------------------
-    // スライド
-    // -------------------------
     void OnMove(InputAction.CallbackContext ctx)
     {
         Vector2 dir = ctx.ReadValue<Vector2>();
@@ -84,9 +75,6 @@ public class PuzzleController : MonoBehaviour
         StartCoroutine(puzzleSystem.CheckAndResolve());
     }
 
-    // -------------------------
-    // ハイライト
-    // -------------------------
     void UpdateRowHighlight()
     {
         for (int i = 0; i < rowPrefabs.Length; i++)
@@ -109,4 +97,12 @@ public class PuzzleController : MonoBehaviour
             sr.color = c;
         }
     }
+
+    void OnDestroy()
+    {
+        if (selectRow != null) selectRow.performed -= OnSelectRow;
+        if (selectCol != null) selectCol.performed -= OnSelectCol;
+        if (move != null) move.performed -= OnMove;
+    }
+
 }
