@@ -3,21 +3,12 @@ using UnityEngine.InputSystem;
 
 public class TitleScene : MonoBehaviour
 {
-    void Start()
-    {
-        
-    }
-
     void Update()
     {
-        
-    }
-
-    void OnDecision(InputValue val)
-    {
-        if (val.isPressed)
+        // æ±ºå®šãƒœã‚¿ãƒ³ï¼ˆæ—§å¼ï¼‰
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
         {
-            Debug.Log("ƒXƒy[ƒX“ü—Í");
+
             GameManager.Instance.ChangeScene("BattleScene");
         }
     }

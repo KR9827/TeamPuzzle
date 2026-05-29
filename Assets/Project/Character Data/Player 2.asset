@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Player 2
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   Id: 2
-  CharacterName: "\u304D"
-  MaxHP: 50000
+  CharacterName: "\u6728"
+  MaxHP: 100
   Attack: 25
   HealingPower: 30
   ActiveSkill: {fileID: 0}

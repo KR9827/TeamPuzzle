@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   Id: 3
   CharacterName: "\u5149\u3068\u95C7"
-  MaxHP: 50000
+  MaxHP: 100
   Attack: 10
   HealingPower: 50
   ActiveSkill: {fileID: 0}
