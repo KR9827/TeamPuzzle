@@ -12,11 +12,11 @@ public class ResultScene : MonoBehaviour
 
         if (GameManager.Instance.IsWin == true)
         {
-            resultText.text = "�����I�I";
+            resultText.text = "勝利！！";
         }
         else
         {
-            resultText.text = "�s�k�I�I";
+            resultText.text = "敗北！！";
         }
     }
 
