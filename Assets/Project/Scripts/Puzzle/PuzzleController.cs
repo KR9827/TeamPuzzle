@@ -47,16 +47,6 @@ void OnDisable()
         move?.Disable();
     }
 
-void OnDestroy()
-    {
-        if (selectRow != null) selectRow.performed -= OnSelectRow;
-        if (selectCol != null) selectCol.performed -= OnSelectCol;
-        if (move != null) move.performed -= OnMove;
-    }
-
-    // -------------------------
-    // 行選択
-    // -------------------------
     void OnSelectRow(InputAction.CallbackContext ctx)
     {
         int value = int.Parse(ctx.control.displayName) - 1;
@@ -64,9 +54,6 @@ void OnDestroy()
         UpdateRowHighlight();
     }
 
-    // -------------------------
-    // 列選択
-    // -------------------------
     void OnSelectCol(InputAction.CallbackContext ctx)
     {
         string key = ctx.control.displayName.ToLower();
@@ -79,9 +66,6 @@ void OnDestroy()
         UpdateColHighlight();
     }
 
-    // -------------------------
-    // スライド
-    // -------------------------
     void OnMove(InputAction.CallbackContext ctx)
     {
         Vector2 dir = ctx.ReadValue<Vector2>();
@@ -95,9 +79,6 @@ void OnDestroy()
         StartCoroutine(puzzleSystem.CheckAndResolve());
     }
 
-    // -------------------------
-    // ハイライト
-    // -------------------------
     void UpdateRowHighlight()
     {
         for (int i = 0; i < rowPrefabs.Length; i++)
@@ -120,4 +101,12 @@ void OnDestroy()
             sr.color = c;
         }
     }
+
+    void OnDestroy()
+    {
+        if (selectRow != null) selectRow.performed -= OnSelectRow;
+        if (selectCol != null) selectCol.performed -= OnSelectCol;
+        if (move != null) move.performed -= OnMove;
+    }
+
 }
