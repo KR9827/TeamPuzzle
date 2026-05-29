@@ -243,6 +243,34 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "UI",
+            "id": "640af73a-97e8-476e-9ff8-4f5f3a5c39c4",
+            "actions": [
+                {
+                    "name": "Decision",
+                    "type": "Button",
+                    "id": "c260bc4e-eb6d-41d3-b61e-67408c8cb776",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "c89a7735-0833-4835-a4f1-84934449cd58",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Decision",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [
