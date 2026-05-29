@@ -36,8 +36,12 @@ public class PuzzleController : MonoBehaviour
         move?.Enable();
     }
 
-    void OnDisable()
+void OnDisable()
     {
+        if (selectRow != null) selectRow.performed -= OnSelectRow;
+        if (selectCol != null) selectCol.performed -= OnSelectCol;
+        if (move != null) move.performed -= OnMove;
+
         selectRow?.Disable();
         selectCol?.Disable();
         move?.Disable();
