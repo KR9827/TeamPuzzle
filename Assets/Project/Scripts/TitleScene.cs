@@ -5,7 +5,7 @@ public class TitleScene : MonoBehaviour
 {
     void Start()
     {
-        GameManager.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("UI");
+        
     }
     
     // InputAction "Decision" が押されたら呼ばれる
