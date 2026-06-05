@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PuzzleSceneManager : MonoBehaviour
+public class PuzzleManager : MonoBehaviour
 {
     void Start()
     {
-        GameManager.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Puzzle");
+        //GameManager.Instance.GetComponent<PlayerInput>().SwitchCurrentActionMap("Puzzle");
     }
 }
