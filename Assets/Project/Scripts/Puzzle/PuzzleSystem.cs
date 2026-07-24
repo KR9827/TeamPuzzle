@@ -29,6 +29,10 @@ public class PuzzleSystem : MonoBehaviour
 
     private bool isAnimating = false;  // アニメーション中フラグ
 
+    public int Width => puzzle[0].Count;
+    public int Height => puzzle.Count;
+
+
     void Start()
     {
         InitPuzzle(); // 初期盤面生成
