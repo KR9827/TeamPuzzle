@@ -1,7 +1,6 @@
 using System.Collections.Generic;
-using NUnit.Framework;
+using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 /**
 将来的にここで管理したいもの
@@ -20,6 +19,10 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private List<CharacterBase> playerTeam = new List<CharacterBase>();
     [SerializeField] private List<CharacterBase> enemyTeam = new List<CharacterBase>();
 
+    [Header("プレハブ生成用")]
+    [SerializeField] private GameObject characterPrefab;            // characterBaseがアタッチされたプレファブ
+    [SerializeField] private Transform[] playerSpawnPosition;       // プレイヤーを表示する位置
+
     [Header("敵の攻撃設定")]
     public float attackIntervalSeconds = 5.0f;          // 敵が攻撃する周期
     private float enemyAttackTimer = 0f;
@@ -28,17 +31,62 @@ public class BattleManager : MonoBehaviour
 
     private void Start()
     {
-        // ゲーム開始時はタイマーをリセットする
-        enemyAttackTimer = attackIntervalSeconds;
-
+        // 敵の初期化
         foreach (var enemy in enemyTeam)// ★
         {
-            enemy.Initialize(enemy.Data);
+            if (enemy != null && enemy.Data != null)
+            {
+                enemy.Initialize(enemy.Data);
+            }
         }
         
-        foreach (var player in playerTeam)// ★
+        // プレイヤーの初期化（編成画面で選択したキャラを渡す）
+        SetupPlayerTeam();
+
+        //foreach (var player in playerTeam)// ★
+        //{
+        //    player.Initialize(player.Data);
+        //}
+
+        // ゲーム開始時はタイマーをリセットする
+        enemyAttackTimer = attackIntervalSeconds;
+    }
+
+    /// <summary>
+    /// GameManagerから編成したキャラのデータをもらって、生成する
+    /// </summary>
+    private void SetupPlayerTeam()
+    {
+        if (GameManager.Instance != null &&
+            GameManager.Instance.SelectedCharacters != null &&              // 箱自体があるかチェック
+            GameManager.Instance.SelectedCharacters[0] != null) return;
+
+        CharacterData[] selected = GameManager.Instance.SelectedCharacters;
+
+        for (int i = 0; i < selected.Length; i++)
         {
-            player.Initialize(player.Data);
+            if (selected[i] == null) continue;          // キャラデータがセットされてない時は処理を飛ばす
+
+            // スポーン位置の設定
+            Vector2 spawnPos = (i < playerSpawnPosition.Length && playerSpawnPosition[i] != null) ? playerSpawnPosition[i].position : transform.position; 
+
+            // プレファブから生成
+            GameObject obj = Instantiate(characterPrefab, spawnPos, Quaternion.identity, transform);
+            CharacterBase chara = obj.GetComponent<CharacterBase>();
+            if (chara != null)
+            {
+                // データをもとに初期化
+                chara.Initialize(selected[i]);
+
+                // 見た目の差し替え
+                var sr = obj.GetComponent<SpriteRenderer>();
+                if (sr != null && selected[i].CharacterBattleSprite != null)
+                {
+                    sr.sprite = selected[i].CharacterBattleSprite;
+                }
+
+                playerTeam.Add(chara);
+            }
         }
     }
 
@@ -113,7 +161,7 @@ public class BattleManager : MonoBehaviour
         Debug.Log($"[BattleManager] パズルから通知: 属性={clearedType}, コンボ={currentCombo}");
 
         // 消えたドロップの属性と一致する、生存しているプレイヤーキャラを探す
-        List<CharacterBase> attackers = playerTeam.FindAll(c => c != null && c.IsAlive && (c.MainElementType | c.SubElementType) == clearedType);
+        List<CharacterBase> attackers = playerTeam.FindAll(c => c != null && c.IsAlive && (c.MainElementType || c.SubElementType) == clearedType);
         Debug.Log($"[BattleManager] 属性一致キャラ数: {attackers.Count}");
 
         if (attackers.Count == 0)
@@ -198,12 +246,18 @@ public class BattleManager : MonoBehaviour
         GameManager.Instance.ChangeScene("ResultScene");
     }
 
-    // ヘルパー関数
+    /** ヘルパー関数 */
+    ///  生存してるキャラを探す
     private CharacterBase GetFirstAliveCharacter(List<CharacterBase> team)
     {
         return team.Find(c => c != null && c.IsAlive);
     }
 
+    /// <summary>
+    /// チームのキャラが全滅してるか確認する
+    /// </summary>
+    /// <param name="team"> 敵か味方のチーム </param>
+    /// <returns></returns>
     private bool IsAllDead(List<CharacterBase> team)
     {
         return team.FindAll(c => c != null && c.IsAlive).Count == 0;
