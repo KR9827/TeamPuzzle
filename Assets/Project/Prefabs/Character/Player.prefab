@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 2428119275438095502}
   - component: {fileID: 447344852369360359}
+  - component: {fileID: 669197414883001462}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 8901143171181071777}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.41, y: 6.78, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -91,3 +92,31 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &669197414883001462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8901143171181071777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b52caf7a49e8c4b8082a2234b7e3a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterBase
+  Data: {fileID: 0}
+  Id: 0
+  Name: 
+  MaxHP: 0
+  CurrentHP: 0
+  Attack: 0
+  HealingPower: 0
+  ActiveSkill: {fileID: 0}
+  PassiveSkill: {fileID: 0}
+  MainElementType: 0
+  SubElementType: 0
+  IsAlive: 0
+  atkText: {fileID: 0}
+  skillText: {fileID: 0}
+  hpText: {fileID: 0}
+  hpBar: {fileID: 0}

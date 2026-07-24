@@ -128,9 +128,10 @@ public class CharacterBase : MonoBehaviour
         if (CurrentHP > MaxHP)
         {
             CurrentHP = MaxHP;
-
-            UpdateHPUI(); // ★
+    
         }
+        
+        UpdateHPUI(); // ★
     }
 
     // パズルから受け取って敵に攻撃する関数
