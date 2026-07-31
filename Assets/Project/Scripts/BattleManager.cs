@@ -57,9 +57,9 @@ public class BattleManager : MonoBehaviour
     /// </summary>
     private void SetupPlayerTeam()
     {
-        if (GameManager.Instance != null &&
-            GameManager.Instance.SelectedCharacters != null &&              // 箱自体があるかチェック
-            GameManager.Instance.SelectedCharacters[0] != null) return;
+        if (GameManager.Instance == null &&
+            GameManager.Instance.SelectedCharacters == null &&              // 箱自体があるかチェック
+            GameManager.Instance.SelectedCharacters[0] == null) return;
 
         CharacterData[] selected = GameManager.Instance.SelectedCharacters;
 
