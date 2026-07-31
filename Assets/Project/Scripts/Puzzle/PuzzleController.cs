@@ -15,9 +15,7 @@ public class PuzzleController : MonoBehaviour
     public GameObject[] rowPrefabs;     // 行ハイライト用オブジェクト
     public GameObject[] colPrefabs;     // 列ハイライト用オブジェクト
 
-    private InputAction selectRow;      // 行選択入力
-    private InputAction selectCol;      // 列選択入力
-    private InputAction move;           // スライド入力
+    private InputAction move;   // WASD入力だけ使う
 
     private int row = 0;                // 現在選択中の行
     private int col = 0;                // 現在選択中の列
@@ -26,69 +24,63 @@ public class PuzzleController : MonoBehaviour
     {
         var actions = InputSystem.actions;  // InputActionsアセットを取得
 
-        // 各アクションを名前で取得
-        selectRow = actions.FindAction("selectRow");
-        selectCol = actions.FindAction("selectCol");
+        // WASD入力だけ使う
         move = actions.FindAction("move");
-
-        // 入力イベント登録
-        selectRow.performed += OnSelectRow;
-        selectCol.performed += OnSelectCol;
         move.performed += OnMove;
     }
 
     void OnEnable()
     {
         // 有効化時にアクションをEnable
-        selectRow?.Enable();
-        selectCol?.Enable();
         move?.Enable();
     }
 
     void OnDisable()
     {
-        // Disable時にイベント解除（重複登録防止）
-        if (selectRow != null) selectRow.performed -= OnSelectRow;
-        if (selectCol != null) selectCol.performed -= OnSelectCol;
         if (move != null) move.performed -= OnMove;
-
-        // アクション無効化
-        selectRow?.Disable();
-        selectCol?.Disable();
         move?.Disable();
     }
 
-    /// <summary>
-    /// 行選択（数字キー 1〜）
-    /// </summary>
-    void OnSelectRow(InputAction.CallbackContext ctx)
+        void Update()
     {
-        // displayName は "1" "2" のような文字列 → int に変換して 0 始まりへ
-        int value = int.Parse(ctx.control.displayName) - 1;
-
-        // 行数の範囲にClamp
-        row = Mathf.Clamp(value, 0, rowPrefabs.Length - 1);
-
-        UpdateRowHighlight();
+        HandleMouseSelection();
     }
 
     /// <summary>
-    /// 列選択（QWERTY）
+    /// マウスクリックで行・列を即選択
     /// </summary>
-    void OnSelectCol(InputAction.CallbackContext ctx)
-    {
-        // 押されたキー名を小文字化
-        string key = ctx.control.displayName.ToLower();
+void HandleMouseSelection()
+{
+    if (!Mouse.current.leftButton.wasPressedThisFrame)
+        return;
 
-        // QWERTY の位置を列番号として扱う
-        string keys = "qwerty";
+    // マウス座標 → ワールド座標
+    Vector3 worldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+    worldPos.z = 0f;
 
-        int index = keys.IndexOf(key);
-        if (index >= 0)
-            col = index;
+    // PuzzleSystem ローカル座標に変換
+    Vector3 localPos = puzzleSystem.transform.InverseTransformPoint(worldPos);
 
-        UpdateColHighlight();
-    }
+    // GridToWorld: x * cellSize, -(y + 1) * cellSize
+    // その逆変換
+    float cellSize = puzzleSystem.cellSize;
+
+    int x = Mathf.RoundToInt(localPos.x / cellSize);
+    int y = Mathf.RoundToInt(-localPos.y / cellSize - 1);
+
+    // 範囲チェック
+    if (x < 0 || x >= puzzleSystem.Width) return;
+    if (y < 0 || y >= puzzleSystem.Height) return;
+
+    row = y;
+    col = x;
+
+    UpdateRowHighlight();
+    UpdateColHighlight();
+
+    Debug.Log($"[PuzzleController] Click local={localPos}, Grid=({x},{y})");
+}
+
 
     /// <summary>
     /// スライド入力（上下左右）
@@ -145,8 +137,6 @@ public class PuzzleController : MonoBehaviour
     /// </summary>
     void OnDestroy()
     {
-        if (selectRow != null) selectRow.performed -= OnSelectRow;
-        if (selectCol != null) selectCol.performed -= OnSelectCol;
         if (move != null) move.performed -= OnMove;
     }
 }
