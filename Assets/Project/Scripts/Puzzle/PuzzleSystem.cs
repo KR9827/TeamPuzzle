@@ -53,10 +53,10 @@ public class PuzzleSystem : MonoBehaviour
         puzzle = new List<List<int>>()
         {
             new List<int>{1,2,3,4,0,5},
-            new List<int>{2,4,0,1,3,5},
-            new List<int>{4,1,0,3,2,5},
-            new List<int>{3,0,4,1,2,5},
-            new List<int>{0,1,3,2,4,5},
+            new List<int>{2,4,0,1,3,4},
+            new List<int>{4,1,0,3,2,2},
+            new List<int>{3,0,4,1,2,3},
+            new List<int>{0,1,3,2,4,1},
         };
 
         int h = puzzle.Count;      // 高さ
