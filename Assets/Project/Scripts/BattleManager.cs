@@ -149,73 +149,75 @@ public class BattleManager : MonoBehaviour
     /// </summary>
     /// <param name="clearedType">　消えたドロップの属性　</param>
     /// <param name="currentCombo">　今のコンボ数　</param>
-    public void OnDropCleared(int clearedType, int currentCombo) // ★
+    public void OnDropCleared(int clearedType, int currentCombo)
     {
-        /*
-        if (isBattleOver)
         {
-            Debug.Log("[BattleManager] 戦闘終了済み → 攻撃無効");
-            return;
+            Debug.Log($"[BattleManager] OnDropCleared: 属性={clearedType}, コンボ={currentCombo}");
+
+            if (isBattleOver)
+            {
+                Debug.Log("[BattleManager] 戦闘終了済み → 攻撃無効");
+                return;
+            }
+
+            // 生存している敵を取得
+            CharacterBase targetEnemy = GetFirstAliveCharacter(enemyTeam);
+            if (targetEnemy == null)
+            {
+                Debug.Log("[BattleManager] 敵がいない or 全員死亡 → 攻撃なし");
+                return;
+            }
+
+            // 属性一致キャラを抽出
+            List<CharacterBase> attackers = playerTeam.FindAll(c =>
+                c != null &&
+                c.IsAlive &&
+                (c.MainElementType == clearedType || c.SubElementType == clearedType)
+            );
+
+            if (attackers.Count == 0)
+            {
+                Debug.Log("[BattleManager] 属性一致キャラなし → 攻撃なし");
+                return;
+            }
+
+            // コンボ倍率計算
+            float comboMultiplier = CalculateComboMultiplier(currentCombo);
+            Debug.Log($"[BattleManager] コンボ倍率 = {comboMultiplier}");
+
+            // 全員攻撃
+            foreach (var player in attackers)
+            {
+                int bonus = Mathf.RoundToInt(player.Attack * (comboMultiplier - 1f)); // 追加ダメージ
+                int totalDamage = player.Attack + bonus;
+
+                Debug.Log($"[BattleManager] {player.Name} が攻撃！ ATK={player.Attack}, ボーナス={bonus}, 合計={totalDamage}");
+
+                targetEnemy.TakeDamage(totalDamage);
+
+                Debug.Log($"[BattleManager] → {targetEnemy.Name} の残りHP: {targetEnemy.CurrentHP}");
+
+                if (!targetEnemy.IsAlive)
+                    break; // 敵が倒れたら攻撃終了
+            }
+
+            CheckBattleResult();
         }
+    }
 
-        Debug.Log($"[BattleManager] パズルから通知: 属性={clearedType}, コンボ={currentCombo}");
+    /// <summary>
+    /// コンボ倍率を計算する
+    /// </summary>
+    private float CalculateComboMultiplier(int combo)
+    {
+        if (combo <= 1) return 1.0f;
+        if (combo == 2) return 1.2f;
+        if (combo == 3) return 1.3f;
+        if (combo == 4) return 1.4f;
+        if (combo == 5) return 1.5f;
+        if (combo >= 10) return 2.0f;
 
-        // 消えたドロップの属性と一致する、生存しているプレイヤーキャラを探す
-        List<CharacterBase> attackers = playerTeam.FindAll(c => c != null && c.IsAlive && (c.MainElementType || c.SubElementType) == clearedType);
-        Debug.Log($"[BattleManager] 属性一致キャラ数: {attackers.Count}");
-
-        if (attackers.Count == 0)
-        {
-            Debug.Log("[BattleManager] 一致キャラなし → 攻撃なし");
-            return;
-        }
-
-        // ターゲットの選定（生存している最初の敵を狙う）
-        CharacterBase targetEnemy = GetFirstAliveCharacter(enemyTeam);
-        if (targetEnemy == null)
-        {
-            Debug.Log("[BattleManager] 敵全滅 → 攻撃不要");
-            return;
-        }
-        Debug.Log($"[BattleManager] 攻撃対象: {targetEnemy.Name}");
-
-        // コンボ倍率の計算（ここで？）
-        float comboMultiplier = currentCombo / 10.0f;           // 仮
-        Debug.Log($"[BattleManager] コンボ倍率: {comboMultiplier}");
-
-        // 一致したキャラが一斉に攻撃
-        foreach (var player in attackers)
-        {
-            int bonus = Mathf.RoundToInt(player.Attack * comboMultiplier);      // 仮
-            Debug.Log($"[BattleManager] {player.Name} が攻撃！ 基本攻撃力={player.Attack}, ボーナス={bonus}");                              
-            player.AttackTarget(targetEnemy, bonus);
-
-            Debug.Log($"[BattleManager] → {targetEnemy.Name} の残りHP: {targetEnemy.CurrentHP}");
-        }
-        // 攻撃のたびに勝敗をチェック
-        CheckBattleResult();
-        */
-        Debug.Log($"[BattleManager] OnDropCleared 呼び出し: type={clearedType}, combo={currentCombo}");
-
-        if (isBattleOver)
-        {
-            Debug.Log("[BattleManager] 戦闘終了済み → 攻撃無効");
-            return;
-        }
-
-        CharacterBase targetEnemy = GetFirstAliveCharacter(enemyTeam);
-        if (targetEnemy == null)
-        {
-            Debug.Log("[BattleManager] 敵がいない or 全員死亡 → 攻撃なし");
-            return;
-        }
-
-        int damage = 10;
-        Debug.Log($"[BattleManager] {targetEnemy.Name} に {damage} ダメージを与える");
-
-        targetEnemy.TakeDamage(damage);
-
-        CheckBattleResult();
+        return 1.5f + (combo - 5) * 0.1f;
     }
 
     /// <summary>
