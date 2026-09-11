@@ -151,7 +151,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 9954473de3f012f47a9c5a446a8a50de, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: a60be6ff45947e941ad3fc3d06a5b076, type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -183,7 +183,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1883684568}
-  - component: {fileID: 1883684567}
+  - component: {fileID: 1883684569}
   m_Layer: 0
   m_Name: PartyEditManager
   m_TagString: Untagged
@@ -191,24 +191,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1883684567
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1883684566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ebf2da093e472e4591eb05edcb67376, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PartyEditManager
-  uIDocument: {fileID: 696387458}
-  characterIconTemplate: {fileID: 9197481963319205126, guid: a60be6ff45947e941ad3fc3d06a5b076, type: 3}
-  availableCharacters:
-  - {fileID: 11400000, guid: 025e92221c1eb734381c0f29023dda1e, type: 2}
-  - {fileID: 11400000, guid: fad55f1ea1ef52e45aa253ee66982684, type: 2}
-  - {fileID: 11400000, guid: 035eb4fea7ab5e44a8cf4bc2200cf118, type: 2}
 --- !u!4 &1883684568
 Transform:
   m_ObjectHideFlags: 0
@@ -224,6 +206,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1883684569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883684566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f629cb32176c70244b158d4cd77172bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartyEditManager
+  uIDocument: {fileID: 696387458}
+  characterIconTemplate: {fileID: 9197481963319205126, guid: 91f77e73638e1f040949399e120a38e2, type: 3}
+  availableCharacters:
+  - {fileID: 11400000, guid: 025e92221c1eb734381c0f29023dda1e, type: 2}
+  - {fileID: 11400000, guid: fad55f1ea1ef52e45aa253ee66982684, type: 2}
+  - {fileID: 11400000, guid: 035eb4fea7ab5e44a8cf4bc2200cf118, type: 2}
 --- !u!1 &1997305978
 GameObject:
   m_ObjectHideFlags: 0

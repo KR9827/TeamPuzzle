@@ -41,7 +41,7 @@ public class PartyEditManager : MonoBehaviour
         for (int i = 0; i < 3; i++)
         {
             int index = i;
-            slotElements[i] = root.Q<VisualElement>("Slot_{i}");
+            slotElements[i] = root.Q<VisualElement>($"Slot_{i}");
 
             if (slotElements[i] != null)
             {
@@ -75,29 +75,33 @@ public class PartyEditManager : MonoBehaviour
     {
         if (iconContainer == null) return;
 
-        // ScrollViewのコンテンツエリアをクリア
         iconContainer.Clear();
 
         foreach (var data in availableCharacters)
         {
             if (data == null) continue;
 
-            VisualElement iconElement = null;
+            // テンプレートから生成
+            VisualElement iconElement = characterIconTemplate.Instantiate();
 
-            if (characterIconTemplate != null)
+            // アイコン画像をセット
+            var img = iconElement.Q<VisualElement>("IconImage");
+            if (img != null && data.CharacterIconSprite != null)
             {
-                iconElement = characterIconTemplate.Instantiate();
-                var img = iconElement.Q<VisualElement>("IconImage");
-                if (img != null && data.CharacterIconSprite != null)
-                {
-                    img.style.backgroundImage = new StyleBackground(data.CharacterBattleSprite);
-                }
+                img.style.backgroundImage = new StyleBackground(data.CharacterIconSprite);
             }
 
-            // クリック時にキャラを選択するイベントを登録
+            // 名前ラベル
+            var nameLabel = iconElement.Q<Label>("NameLabel");
+            if (nameLabel != null)
+            {
+                nameLabel.text = data.CharacterName;
+            }
+
+            // クリックでキャラ選択
             iconElement.RegisterCallback<ClickEvent>(evt => SelecteCharacter(data));
 
-            // ScrollViewに追加
+            // ScrollView に追加
             iconContainer.Add(iconElement);
         }
     }
