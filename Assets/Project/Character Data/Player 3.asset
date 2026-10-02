@@ -19,8 +19,8 @@ MonoBehaviour:
   HealingPower: 50
   ActiveSkill: {fileID: 0}
   PassiveSkill: {fileID: 0}
-  CharacterBattleSprite: {fileID: 0}
-  CharacterIconSprite: {fileID: 0}
+  CharacterBattleSprite: {fileID: 1599650296112252125, guid: 194a9f8b23ecbe744b72290f6320bad1, type: 3}
+  CharacterIconSprite: {fileID: 1599650296112252125, guid: 194a9f8b23ecbe744b72290f6320bad1, type: 3}
   CharacterCutinSprite: {fileID: 0}
   MainElementType: 8
   SubElementType: 16
