@@ -13,7 +13,7 @@ public class TitleScene : MonoBehaviour
     {
         if (value.isPressed)
         {
-            GameManager.Instance.ChangeScene("BattleScene");
+            GameManager.Instance.ChangeScene("CharacterSelectScene");
         }
     }
 }

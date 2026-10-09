@@ -32,14 +32,12 @@ public class BattleManager : MonoBehaviour
     private void Start()
     {
         // 敵の初期化
-        foreach (var enemy in enemyTeam)// ★
+        if (GameManager.Instance == null)
         {
-            if (enemy != null && enemy.Data != null)
-            {
-                enemy.Initialize(enemy.Data);
-            }
+            Debug.LogError("GameManager が存在しません");
+            return;
         }
-        
+                
         // プレイヤーの初期化（編成画面で選択したキャラを渡す）
         SetupPlayerTeam();
 
@@ -57,28 +55,46 @@ public class BattleManager : MonoBehaviour
     /// </summary>
     private void SetupPlayerTeam()
     {
-        if (GameManager.Instance == null &&
-            GameManager.Instance.SelectedCharacters == null &&              // 箱自体があるかチェック
-            GameManager.Instance.SelectedCharacters[0] == null) return;
+        // GameManager が存在しない
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[BattleManager] GameManager.Instance が null");
+            return;
+        }
+
+        // 配列そのものが null
+        if (GameManager.Instance.SelectedCharacters == null)
+        {
+            Debug.LogError("[BattleManager] SelectedCharacters が null");
+            return;
+        }
 
         CharacterData[] selected = GameManager.Instance.SelectedCharacters;
 
+        // 配列が3つ未満なら防御
+        if (selected.Length < 3)
+        {
+            Debug.LogError("[BattleManager] SelectedCharacters のサイズが不正");
+            return;
+        }
+
+        // キャラ生成
         for (int i = 0; i < selected.Length; i++)
         {
-            if (selected[i] == null) continue;          // キャラデータがセットされてない時は処理を飛ばす
+            if (selected[i] == null) continue;
 
-            // スポーン位置の設定
-            Vector2 spawnPos = (i < playerSpawnPosition.Length && playerSpawnPosition[i] != null) ? playerSpawnPosition[i].position : transform.position; 
+            Vector2 spawnPos =
+                (i < playerSpawnPosition.Length && playerSpawnPosition[i] != null)
+                ? playerSpawnPosition[i].position
+                : transform.position;
 
-            // プレファブから生成
             GameObject obj = Instantiate(characterPrefab, spawnPos, Quaternion.identity, transform);
             CharacterBase chara = obj.GetComponent<CharacterBase>();
+
             if (chara != null)
             {
-                // データをもとに初期化
                 chara.Initialize(selected[i]);
 
-                // 見た目の差し替え
                 var sr = obj.GetComponent<SpriteRenderer>();
                 if (sr != null && selected[i].CharacterBattleSprite != null)
                 {
