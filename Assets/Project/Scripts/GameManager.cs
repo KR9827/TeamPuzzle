@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance {get; private set;}
-    public bool IsWin;                      // 戦闘結果
+    public bool IsWin = false;                      // 戦闘結果
 
     [Header("=== 選択されたプレイヤーキャラ(最大3体) ===")]
     public CharacterData[] SelectedCharacters {get; private set;} = new CharacterData[3]; 
