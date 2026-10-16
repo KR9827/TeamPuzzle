@@ -25,4 +25,8 @@ public class CharacterData : ScriptableObject
     // 属性（0：赤、1：青、2：緑、3：黄色、4：紫、5：回復、6：なし）
     public int MainElementType;
     public int SubElementType;
+
+    // 敵キャラ固有の攻撃間隔（秒）
+    // 味方は書き込まない
+    public float AttackInterval = 5.0f;
 }

@@ -25,14 +25,19 @@ public class CharacterBase : MonoBehaviour
     // 状態
     public bool IsAlive;
 
+    // 敵の攻撃タイマー
+    public float AttackTimer;
+    public float AttackInterval;
+
     [Header("UI")]
     public TMPro.TextMeshProUGUI atkText; // 攻撃力表示用
     public TMPro.TextMeshProUGUI skillText; // スキルカウント表示用
     public TMPro.TextMeshProUGUI hpText;  // HP表示用
+    public TMPro.TextMeshProUGUI attackTimerText; // 攻撃タイマー表示用
     public Transform hpBar;          // HPバー
     
 
-    private float hpBarMaxScaleX = 1.296f;
+    private float hpBarMaxScaleX = 1.737f;
 
     // 初期化関数
     public void Initialize(CharacterData data)
@@ -55,56 +60,81 @@ public class CharacterBase : MonoBehaviour
 
         IsAlive = true;
 
-        UpdateHPUI(); // ★
+        // キャラのSprite反映
+    var sr = GetComponent<SpriteRenderer>();
+    if (sr != null && data.CharacterBattleSprite != null)
+    {
+        sr.sprite = data.CharacterBattleSprite;
     }
 
-    // スキルを使う関数
-    public void UseSkill(CharacterBase target)
+    // HPバー更新
+    UpdateHPUI();
+
+    // 敵攻撃タイマー
+    if (data.AttackInterval > 0)
+    {
+        AttackInterval = data.AttackInterval;
+        AttackTimer = AttackInterval;
+    }
+    }
+
+    // 敵攻撃タイマー更新
+    public void UpdateAttackTimer(float deltaTime)
     {
         if (!IsAlive) return;
-        if (ActiveSkill == null) return;
-        if (target == null) return;
+        if (AttackInterval <= 0) return;
 
-        ActiveSkill.Execute(this, target);
+        AttackTimer -= deltaTime;
+        if (AttackTimer < 0f) AttackTimer = 0f;
+
+        UpdateAttackTimerUI();
     }
 
-    // ダメージを食らってHPを減らす関数
+    // 攻撃可能かどうか
+    public bool IsReadyToAttack()
+    {
+        if (AttackInterval <= 0) return false;
+        return AttackTimer <= 0f;
+    }
+
+    // 攻撃後にタイマーをリセット
+    public void ResetAttackTimer()
+    {
+        if (AttackInterval <= 0) return;
+        AttackTimer = AttackInterval;
+        UpdateAttackTimerUI();
+    }
+
+    // 攻撃タイマー UI 更新
+    private void UpdateAttackTimerUI()
+    {
+        if (attackTimerText != null && AttackInterval > 0)
+        {
+            attackTimerText.text = $"{AttackTimer:F1}秒";
+        }
+    }
+
+    // ダメージ処理
     public void TakeDamage(int damage)
     {
-        if (!IsAlive)
-        {
-            Debug.Log($"[CharacterBase] {Name} はすでに死亡しているためダメージ無効");
-            return;
-        }
-
-        Debug.Log($"[CharacterBase] {Name} が {damage} ダメージを受けた！");
+        if (!IsAlive) return;
 
         CurrentHP -= damage;
-
         if (CurrentHP < 0) CurrentHP = 0;
 
-        Debug.Log($"[CharacterBase] {Name} の現在HP: {CurrentHP}");
-
         CheckAlive();
-
-        UpdateHPUI(); // ★
+        UpdateHPUI();
     }
 
-
-
-    private void UpdateHPUI() // ★
+    // HPバー 更新
+    private void UpdateHPUI()
     {
-        // ATKテキスト更新
         if (atkText != null)
-            atkText.text = $"ATK: {Attack}";
-        // スキルカウントテキスト更新
-        if (skillText != null){ // 仮
-        }
-        // HPテキスト更新
-        if (hpText != null)
-            hpText.text = $"HP: {CurrentHP}";
+            atkText.text = $"Atk:{Attack}";
 
-        // HPバー更新（左端固定で縮む）
+        if (hpText != null)
+            hpText.text = $"HP:{CurrentHP}";
+
         if (hpBar != null)
         {
             float ratio = (float)CurrentHP / MaxHP;
@@ -116,25 +146,18 @@ public class CharacterBase : MonoBehaviour
         }
     }
 
-
-
-    // 回復したらHPを増やす関数
+     // 回復処理
     public void Heal(int amount)
     {
         if (!IsAlive) return;
 
         CurrentHP += amount;
+        if (CurrentHP > MaxHP) CurrentHP = MaxHP;
 
-        if (CurrentHP > MaxHP)
-        {
-            CurrentHP = MaxHP;
-    
-        }
-        
-        UpdateHPUI(); // ★
+        UpdateHPUI();
     }
 
-    // パズルから受け取って敵に攻撃する関数
+    // 攻撃処理
     public void AttackTarget(CharacterBase target, int bonusPower)
     {
         if (!IsAlive) return;
@@ -143,25 +166,29 @@ public class CharacterBase : MonoBehaviour
         target.TakeDamage(damage);
     }
 
-    // ダメージ計算用関数
+    /// ダメージ計算
     public int CalculateDamage(int bonusPower)
     {
         return Attack + bonusPower;
     }
 
-    // 死んだかチェックする関数
+    // 生存チェック
     private void CheckAlive()
     {
         if (CurrentHP <= 0)
         {
             CurrentHP = 0;
             IsAlive = false;
-            Debug.Log($"[CharacterBase] {Name} が倒れた！");
 
-            // ★ 画面上から消す
+            // キャラのSprite非表示
             var sr = GetComponent<SpriteRenderer>();
             if (sr != null)
                 sr.enabled = false;
+
+            // 攻撃タイマー非表示
+            if (attackTimerText != null)
+            attackTimerText.gameObject.SetActive(false);
+        }
     }
-    }
+
 }

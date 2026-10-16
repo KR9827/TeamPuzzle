@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Player 1
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   Id: 1
-  CharacterName: "\u30D5\u30EC\u30A4\u30B6\u30FC\u30C9"
+  CharacterName: "\u30D6\u30ED\u30C3\u30B5\u30E0"
   MaxHP: 100
   Attack: 10
   HealingPower: 40
@@ -22,5 +22,6 @@ MonoBehaviour:
   CharacterBattleSprite: {fileID: -3992745964950632871, guid: 68613d22fc1291a4ba277eb2e122e99c, type: 3}
   CharacterIconSprite: {fileID: -3992745964950632871, guid: 68613d22fc1291a4ba277eb2e122e99c, type: 3}
   CharacterCutinSprite: {fileID: -3992745964950632871, guid: 68613d22fc1291a4ba277eb2e122e99c, type: 3}
-  MainElementType: 1
+  MainElementType: 0
   SubElementType: 2
+  AttackInterval: 0

@@ -486,37 +486,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &149640535
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 149640536}
-  m_Layer: 0
-  m_Name: "\u30B7\u30B9\u30C6\u30E0\u7F6E\u304D\u5834 \u97FF\u5E0C"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &149640536
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 149640535}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &161821993
 GameObject:
   m_ObjectHideFlags: 0
@@ -2550,9 +2519,12 @@ MonoBehaviour:
   MainElementType: 0
   SubElementType: 0
   IsAlive: 0
+  AttackTimer: 0
+  AttackInterval: 0
   atkText: {fileID: 1279453186}
   skillText: {fileID: 2030914534}
   hpText: {fileID: 511750223}
+  attackTimerText: {fileID: 0}
   hpBar: {fileID: 439075784}
 --- !u!1 &594735479
 GameObject:
@@ -2667,7 +2639,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4b52caf7a49e8c4b8082a2234b7e3a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterBase
-  Data: {fileID: 11400000, guid: e931723cb78576049aa24ee85ab55fbc, type: 2}
+  Data: {fileID: 11400000, guid: 025e92221c1eb734381c0f29023dda1e, type: 2}
   Id: 0
   Name: 
   MaxHP: 0
@@ -2679,10 +2651,13 @@ MonoBehaviour:
   MainElementType: 0
   SubElementType: 0
   IsAlive: 0
-  atkText: {fileID: 965083434}
-  skillText: {fileID: 1650452365}
-  hpText: {fileID: 572509327}
-  hpBar: {fileID: 1906012642}
+  AttackTimer: 0
+  AttackInterval: 0
+  atkText: {fileID: 789766023}
+  skillText: {fileID: 1042658306}
+  hpText: {fileID: 84642382}
+  attackTimerText: {fileID: 0}
+  hpBar: {fileID: 1255958926}
 --- !u!1 &619981089
 GameObject:
   m_ObjectHideFlags: 0
@@ -4934,37 +4909,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1142118337
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1142118338}
-  m_Layer: 0
-  m_Name: "\u30B7\u30B9\u30C6\u30E0\u7F6E\u304D\u5834 \u84EE\u592A\u90CE"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1142118338
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1142118337}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1175995621
 GameObject:
   m_ObjectHideFlags: 0
@@ -6330,7 +6274,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4b52caf7a49e8c4b8082a2234b7e3a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterBase
-  Data: {fileID: 11400000, guid: 01abe5f0de5798347ad4f62a577acd59, type: 2}
+  Data: {fileID: 11400000, guid: 035eb4fea7ab5e44a8cf4bc2200cf118, type: 2}
   Id: 0
   Name: 
   MaxHP: 0
@@ -6342,10 +6286,13 @@ MonoBehaviour:
   MainElementType: 0
   SubElementType: 0
   IsAlive: 0
-  atkText: {fileID: 1670045189}
-  skillText: {fileID: 341082539}
-  hpText: {fileID: 286814486}
-  hpBar: {fileID: 594735480}
+  AttackTimer: 0
+  AttackInterval: 0
+  atkText: {fileID: 830418533}
+  skillText: {fileID: 947517191}
+  hpText: {fileID: 1842935655}
+  attackTimerText: {fileID: 0}
+  hpBar: {fileID: 2052201634}
 --- !u!1 &1448942361
 GameObject:
   m_ObjectHideFlags: 0
@@ -6693,9 +6640,12 @@ MonoBehaviour:
   MainElementType: 0
   SubElementType: 0
   IsAlive: 0
+  AttackTimer: 0
+  AttackInterval: 0
   atkText: {fileID: 965083434}
   skillText: {fileID: 1650452365}
   hpText: {fileID: 572509327}
+  attackTimerText: {fileID: 0}
   hpBar: {fileID: 1906012642}
 --- !u!1 &1640503782
 GameObject:
@@ -9243,7 +9193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4b52caf7a49e8c4b8082a2234b7e3a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterBase
-  Data: {fileID: 11400000, guid: 1db091e57c7cc704b890f30d08a00982, type: 2}
+  Data: {fileID: 11400000, guid: fad55f1ea1ef52e45aa253ee66982684, type: 2}
   Id: 0
   Name: 
   MaxHP: 0
@@ -9255,10 +9205,13 @@ MonoBehaviour:
   MainElementType: 0
   SubElementType: 0
   IsAlive: 0
-  atkText: {fileID: 1279453186}
-  skillText: {fileID: 2030914534}
-  hpText: {fileID: 511750223}
-  hpBar: {fileID: 439075784}
+  AttackTimer: 0
+  AttackInterval: 0
+  atkText: {fileID: 1313676291}
+  skillText: {fileID: 109655687}
+  hpText: {fileID: 1678027124}
+  attackTimerText: {fileID: 0}
+  hpBar: {fileID: 209905687}
 --- !u!1 &2089371739
 GameObject:
   m_ObjectHideFlags: 0
@@ -9441,9 +9394,12 @@ MonoBehaviour:
   MainElementType: 0
   SubElementType: 0
   IsAlive: 0
+  AttackTimer: 0
+  AttackInterval: 0
   atkText: {fileID: 1670045189}
   skillText: {fileID: 341082539}
   hpText: {fileID: 286814486}
+  attackTimerText: {fileID: 0}
   hpBar: {fileID: 594735480}
 --- !u!1 &1318795029488695365 stripped
 GameObject:
@@ -9483,11 +9439,9 @@ SceneRoots:
   - {fileID: 1456684728}
   - {fileID: 928597127}
   - {fileID: 1933599115}
-  - {fileID: 149640536}
   - {fileID: 1817506469}
   - {fileID: 1964459009}
   - {fileID: 927942232}
-  - {fileID: 1142118338}
   - {fileID: 1640503783}
   - {fileID: 1211228626}
   - {fileID: 207790272}
