@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; justify-content: flex-end; align-items: auto;">
+        <ui:Button text="タイトルへ戻る" name="ChangeToTitleButton" style="-unity-text-align: middle-center; height: 148px; width: 354px; font-size: 50px;"/>
+        <ui:Button text="再戦" name="ChangeToBattleButton" style="width: 354px; height: 148px; font-size: 50px;"/>
+        <ui:Button text="パーティー編成" name="ChangeToPartyEditButton" style="width: 354px; height: 148px; font-size: 50px;"/>
+    </ui:VisualElement>
+</ui:UXML>

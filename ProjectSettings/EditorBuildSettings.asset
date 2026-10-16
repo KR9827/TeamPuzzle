@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Project/Scenes/ResultScene.unity
     guid: 26d821b3125716f4c8196a3aa7b3809b
   - enabled: 1
-    path: Assets/Project/Scenes/CharacterSelectScene.unity
+    path: Assets/Project/Scenes/PartyEditScene.unity
     guid: 99c0aecfae7ab4f498cb97f9aef0f7a2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
