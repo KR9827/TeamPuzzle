@@ -14,13 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   Id: 101
   CharacterName: "\u30B9\u30E9\u30A4\u30E0"
-  MaxHP: 50
-  Attack: 10
+  MaxHP: 500
+  Attack: 5
   HealingPower: 50
   ActiveSkill: {fileID: 0}
   PassiveSkill: {fileID: 0}
-  CharacterBattleSprite: {fileID: 0}
-  CharacterIconSprite: {fileID: 0}
-  CharacterCutinSprite: {fileID: 0}
-  MainElementType: 2
+  CharacterBattleSprite: {fileID: 8393043388561828614, guid: 1e669cbe43915b749a1140852a4c0704, type: 3}
+  CharacterIconSprite: {fileID: 8393043388561828614, guid: 1e669cbe43915b749a1140852a4c0704, type: 3}
+  CharacterCutinSprite: {fileID: 8393043388561828614, guid: 1e669cbe43915b749a1140852a4c0704, type: 3}
+  CharacterDamageSprite: {fileID: 0}
+  MainElementType: 1
   SubElementType: 0
+  AttackInterval: 5

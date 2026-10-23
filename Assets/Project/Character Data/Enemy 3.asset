@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 678da7229b66bcc40994bb003ed4643f, type: 3}
   m_Name: Enemy 3
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  Id: 3
-  CharacterName: "\u7DD1\u30B9\u30E9\u30A4\u30E0"
-  MaxHP: 50
+  Id: 103
+  CharacterName: "\u30B4\u30D6\u30EA\u30F3"
+  MaxHP: 500
   Attack: 10
   HealingPower: 50
   ActiveSkill: {fileID: 0}
   PassiveSkill: {fileID: 0}
-  CharacterBattleSprite: {fileID: 0}
-  CharacterIconSprite: {fileID: 0}
-  CharacterCutinSprite: {fileID: 0}
+  CharacterBattleSprite: {fileID: -119439649662723633, guid: 54b0a141deae19744a1965ebbd39476e, type: 3}
+  CharacterIconSprite: {fileID: -119439649662723633, guid: 54b0a141deae19744a1965ebbd39476e, type: 3}
+  CharacterCutinSprite: {fileID: -119439649662723633, guid: 54b0a141deae19744a1965ebbd39476e, type: 3}
+  CharacterDamageSprite: {fileID: 0}
   MainElementType: 4
   SubElementType: 0
+  AttackInterval: 10
