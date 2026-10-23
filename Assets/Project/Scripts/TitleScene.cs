@@ -56,7 +56,7 @@ public class TitleScene : MonoBehaviour
     {
         Debug.Log("ゲームを終了します");
         
-#if UNITY_EDITOR
+#if UNITY_EDITOR    // Unityエディタで再生してる時は
         UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
