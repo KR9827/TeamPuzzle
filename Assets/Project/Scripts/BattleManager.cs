@@ -1,26 +1,22 @@
 using System.Collections.Generic;
-using Unity.Mathematics;
 using UnityEngine;
 
-/**
-将来的にここで管理したいもの
-・キャラのリスト管理
-・攻撃の制御
-・ターゲット選択
-・勝敗判定
-・パズルとの接続
-などなど...
-*/
-
+/// <summary>
+/// 戦闘全体管理
+/// </summary>
 public class BattleManager : MonoBehaviour
 {
     [Header("プレイヤーキャラ")]
-    [SerializeField] private List<CharacterBase> playerTeam = new List<CharacterBase>();
-    [SerializeField] private Transform[] playerPositions; // PlPos1〜PlPos3
+    [SerializeField] private List<CharacterBase> playerTeam = new();
+
+    [SerializeField]
+    private Transform[] playerPositions;
 
     [Header("敵キャラ")]
-    [SerializeField] private List<CharacterBase> enemyTeam = new List<CharacterBase>();
-    [SerializeField] private Transform[] enemyPositions; // EnPos1〜EnPos3
+    [SerializeField] private List<CharacterBase> enemyTeam = new();
+
+    [SerializeField]
+    private Transform[] enemyPositions;
 
     private bool isBattleOver = false;
 
@@ -28,158 +24,234 @@ public class BattleManager : MonoBehaviour
     {
         if (GameManager.Instance == null)
         {
-            Debug.LogError("[BattleManager] GameManager が存在しません");
-            return;
+            Debug.LogWarning(
+                "[BattleManager] GameManagerが存在しません。BattleScene単体起動モード"
+            );
         }
 
         SetupPlayerTeam();
         SetupEnemyTeam();
     }
 
-    // ============================
-    // プレイヤーキャラのセットアップ
-    // ============================
+    private void Update()
+    {
+        if (isBattleOver)
+            return;
+
+        UpdateEnemyAttackTimer();
+    }
+
+    #region Setup
+
+    /// <summary>
+    /// プレイヤーチーム初期化
+    /// </summary>
     private void SetupPlayerTeam()
     {
-        CharacterData[] selected = GameManager.Instance.SelectedCharacters;
+        CharacterData[] selected = null;
+
+        if (GameManager.Instance != null)
+            selected = GameManager.Instance.SelectedCharacters;
 
         for (int i = 0; i < playerTeam.Count; i++)
         {
             CharacterBase player = playerTeam[i];
-            if (player == null) continue;
 
-            // 位置を PlPos に移動
+            if (player == null)
+                continue;
+
+            // 配置
             if (i < playerPositions.Length && playerPositions[i] != null)
-                player.transform.position = playerPositions[i].position;
-
-            // SelectSceneと連動
-            if (selected != null && selected.Length > i && selected[i] != null)
             {
-                player.Initialize(selected[i]);
+                player.transform.position = playerPositions[i].position;
             }
             else
             {
-                // ButtleSceneから始めた場合
+                Debug.LogWarning($"PlayerPos{i + 1} が設定されていません");
+            }
+
+            // SelectSceneから来た場合
+            if (selected != null &&
+                selected.Length > i &&
+                selected[i] != null)
+            {
+                player.Initialize(selected[i]);
+
+                Debug.Log(
+                    $"[BattleManager] 選択キャラ適用 : {selected[i].CharacterName}"
+                );
+            }
+            // BattleScene直起動
+            else
+            {
                 if (player.Data != null)
                 {
                     player.Initialize(player.Data);
+
+                    Debug.Log(
+                        $"[BattleManager] デフォルトキャラ適用 : {player.Data.CharacterName}"
+                    );
                 }
                 else
                 {
-                    Debug.LogWarning($"[BattleManager] Player {i} にデフォルトDataがありません");
+                    Debug.LogWarning(
+                        $"Player {i} に CharacterData がありません"
+                    );
                 }
             }
         }
     }
 
-    // ============================
-    // 敵キャラのセットアップ
-    // ============================
+    /// <summary>
+    /// 敵チーム初期化
+    /// </summary>
     private void SetupEnemyTeam()
     {
         for (int i = 0; i < enemyTeam.Count; i++)
         {
             CharacterBase enemy = enemyTeam[i];
-            if (enemy == null) continue;
 
-            // 位置を EnPos に移動
+            if (enemy == null)
+                continue;
+
             if (i < enemyPositions.Length && enemyPositions[i] != null)
-                enemy.transform.position = enemyPositions[i].position;
-
-            // 敵は Scene に置いてある Data をそのまま使う
-            if (enemy.Data != null)
             {
-                enemy.Initialize(enemy.Data);
+                enemy.transform.position = enemyPositions[i].position;
             }
             else
             {
-                Debug.LogWarning($"[BattleManager] Enemy {i} に Data がありません");
+                Debug.LogWarning($"EnemyPos{i + 1} が設定されていません");
+            }
+
+            if (enemy.Data != null)
+            {
+                enemy.Initialize(enemy.Data);
+
+                Debug.Log(
+                    $"[BattleManager] 敵配置 : {enemy.Data.CharacterName}"
+                );
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"Enemy {i} に CharacterData がありません"
+                );
             }
         }
     }
 
-    private void Update()
-    {
-        if (isBattleOver) return;
+    #endregion
 
-        UpdateEnemyAttackTimer();
-    }
+    #region EnemyAttack
 
-    // ============================
-    // 敵の攻撃タイマー処理
-    // ============================
     private void UpdateEnemyAttackTimer()
     {
-        foreach (var enemy in enemyTeam)
+        foreach (CharacterBase enemy in enemyTeam)
         {
-            if (enemy == null || !enemy.IsAlive) continue;
+            if (enemy == null)
+                continue;
+
+            if (!enemy.IsAlive)
+                continue;
 
             enemy.UpdateAttackTimer(Time.deltaTime);
 
-            if (enemy.IsReadyToAttack())
-            {
-                CharacterBase target = GetFirstAliveCharacter(playerTeam);
-                if (target == null) return;
+            if (!enemy.IsReadyToAttack())
+                continue;
 
-                enemy.AttackTarget(target, 0);
-                enemy.ResetAttackTimer();
+            CharacterBase target =
+                GetFirstAliveCharacter(playerTeam);
 
-                CheckBattleResult();
-            }
+            if (target == null)
+                return;
+
+            Debug.Log(
+                $"{enemy.Name} -> {target.Name} 攻撃"
+            );
+
+            enemy.AttackTarget(target, 0);
+
+            enemy.ResetAttackTimer();
+
+            CheckBattleResult();
         }
     }
 
-    // ============================
-    // パズル成立時の味方攻撃
-    // ============================
-    public void OnDropCleared(int clearedType, int currentCombo)
+    #endregion
+
+    #region PuzzleAttack
+
+    /// <summary>
+    /// PuzzleSystemから呼ばれる
+    /// </summary>
+    public void OnDropCleared(
+        int clearedType,
+        int currentCombo
+    )
     {
-        if (isBattleOver) return;
+        if (isBattleOver)
+            return;
 
-        CharacterBase targetEnemy = GetFirstAliveCharacter(enemyTeam);
-        if (targetEnemy == null) return;
+        CharacterBase targetEnemy =
+            GetFirstAliveCharacter(enemyTeam);
 
-        List<CharacterBase> attackers = playerTeam.FindAll(c =>
-            c != null &&
-            c.IsAlive &&
-            (c.MainElementType == clearedType || c.SubElementType == clearedType)
-        );
+        if (targetEnemy == null)
+            return;
 
-        if (attackers.Count == 0) return;
+        List<CharacterBase> attackers =
+            playerTeam.FindAll(c =>
+                c != null &&
+                c.IsAlive &&
+                (
+                    c.MainElementType == clearedType ||
+                    c.SubElementType == clearedType
+                )
+            );
 
-        float comboMultiplier = CalculateComboMultiplier(currentCombo);
+        if (attackers.Count == 0)
+            return;
 
-        foreach (var player in attackers)
+        float comboMultiplier =
+            CalculateComboMultiplier(currentCombo);
+
+        foreach (CharacterBase player in attackers)
         {
-            int bonus = Mathf.RoundToInt(player.Attack * (comboMultiplier - 1f));
-            int totalDamage = player.Attack + bonus;
+            if (targetEnemy == null)
+                break;
+
+            int bonus =
+                Mathf.RoundToInt(
+                    player.Attack * (comboMultiplier - 1f)
+                );
+
+            int totalDamage =
+                player.Attack + bonus;
+
+            Debug.Log(
+                $"{player.Name} が {targetEnemy.Name} に {totalDamage} ダメージ"
+            );
 
             targetEnemy.TakeDamage(totalDamage);
 
+            // 敵が死んだら次の敵へ
             if (!targetEnemy.IsAlive)
-                break;
+            {
+                targetEnemy =
+                    GetFirstAliveCharacter(enemyTeam);
+            }
         }
 
         CheckBattleResult();
     }
 
-    // コンボ倍率を計算
-    private float CalculateComboMultiplier(int combo)
-    {
-        if (combo <= 1) return 1.0f;
-        if (combo == 2) return 1.2f;
-        if (combo == 3) return 1.3f;
-        if (combo == 4) return 1.4f;
-        if (combo == 5) return 1.5f;
-        if (combo >= 10) return 2.0f;
+    #endregion
 
-        return 1.5f + (combo - 5) * 0.1f;
-    }
+    #region BattleResult
 
-    // 勝敗を判定する
     private void CheckBattleResult()
     {
-        if (isBattleOver) return;
+        if (isBattleOver)
+            return;
 
         if (IsAllDead(enemyTeam))
         {
@@ -191,23 +263,54 @@ public class BattleManager : MonoBehaviour
         }
     }
 
-    // 戦闘終了処理
     private void EndBattle(bool isWin)
     {
         isBattleOver = true;
-        GameManager.Instance.IsWin = isWin;
-        GameManager.Instance.ChangeScene("ResultScene");
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.IsWin = isWin;
+            GameManager.Instance.ChangeScene("ResultScene");
+        }
     }
 
-    //  生存してるキャラを探す
-    private CharacterBase GetFirstAliveCharacter(List<CharacterBase> team)
+    #endregion
+
+    #region Utility
+
+    private CharacterBase GetFirstAliveCharacter(
+        List<CharacterBase> team
+    )
     {
-        return team.Find(c => c != null && c.IsAlive);
+        return team.Find(c =>
+            c != null &&
+            c.IsAlive
+        );
     }
 
-    // チームのキャラが全滅してるか確認する
-    private bool IsAllDead(List<CharacterBase> team)
+    private bool IsAllDead(
+        List<CharacterBase> team
+    )
     {
-        return team.FindAll(c => c != null && c.IsAlive).Count == 0;
+        return team.FindAll(c =>
+            c != null &&
+            c.IsAlive
+        ).Count == 0;
     }
+
+    private float CalculateComboMultiplier(
+        int combo
+    )
+    {
+        if (combo <= 1) return 1.0f;
+        if (combo == 2) return 1.2f;
+        if (combo == 3) return 1.3f;
+        if (combo == 4) return 1.4f;
+        if (combo == 5) return 1.5f;
+        if (combo >= 10) return 2.0f;
+
+        return 1.5f + (combo - 5) * 0.1f;
+    }
+
+    #endregion
 }
