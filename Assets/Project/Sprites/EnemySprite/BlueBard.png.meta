@@ -125,12 +125,12 @@ TextureImporter:
       name: BlueBard_0
       rect:
         serializedVersion: 2
-        x: 38
+        x: 12
         y: 33
-        width: 991
+        width: 1049
         height: 592
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,77 +143,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: BlueBard_1
-      rect:
-        serializedVersion: 2
-        x: 1030
-        y: 571
-        width: 31
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 29748566227e20940800000000000000
-      internalID: 5261021449654126482
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BlueBard_2
-      rect:
-        serializedVersion: 2
-        x: 25
-        y: 488
-        width: 42
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 628dc6d53fb3d1900800000000000000
-      internalID: 656747037096466470
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BlueBard_3
-      rect:
-        serializedVersion: 2
-        x: 1051
-        y: 521
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b38d8aa84750bad30800000000000000
-      internalID: 4443651455431792699
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ade553c4fbaa31948a90bc08c66a4cc4
     internalID: 0
     vertices: []
     indices: 
@@ -227,6 +161,7 @@ TextureImporter:
       BlueBard_1: 5261021449654126482
       BlueBard_2: 656747037096466470
       BlueBard_3: 4443651455431792699
+      BlueBard_4: -2065322522
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

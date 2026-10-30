@@ -22,6 +22,7 @@ MonoBehaviour:
   CharacterBattleSprite: {fileID: -119439649662723633, guid: 54b0a141deae19744a1965ebbd39476e, type: 3}
   CharacterIconSprite: {fileID: -119439649662723633, guid: 54b0a141deae19744a1965ebbd39476e, type: 3}
   CharacterCutinSprite: {fileID: -119439649662723633, guid: 54b0a141deae19744a1965ebbd39476e, type: 3}
+  CharacterAttackSprite: {fileID: -7314762790974266758, guid: d47eee80959039b438090f3ab3404832, type: 3}
   CharacterDamageSprite: {fileID: -2296367653456350616, guid: 5a1a1d99a51e57a4797834689f117293, type: 3}
   MainElementType: 4
   SubElementType: 0
