@@ -1,4 +1,6 @@
+using System.Runtime.CompilerServices;
 using TMPro;
+using UnityEditor.Timeline;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -7,6 +9,10 @@ public class ResultScene : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI resultText;
     [SerializeField] UIDocument uiDocument;
+
+    [SerializeField] private AudioSource audioSource;       // アタッチするAudioSource
+    [SerializeField] private AudioClip winBGM;              // 勝利時のBGM
+    [SerializeField] private AudioClip loseBGM;             // 敗北時のBGM
 
     private Button changeToTitleButton;
     private Button changeToBattleButton;
@@ -19,10 +25,21 @@ public class ResultScene : MonoBehaviour
         if (GameManager.Instance.IsWin == true)
         {
             resultText.text = "勝利！！";
+            PlayBGM(winBGM);
         }
         else
         {
             resultText.text = "敗北！！";
+            PlayBGM(loseBGM);
+        }
+    }
+
+    void PlayBGM(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.clip = clip;
+            audioSource.Play();
         }
     }
 
