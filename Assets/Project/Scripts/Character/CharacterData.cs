@@ -1,4 +1,3 @@
-using System.Threading;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Character/CharacterData")]
@@ -17,17 +16,19 @@ public class CharacterData : ScriptableObject
     public SkillData ActiveSkill;
     public SkillData PassiveSkill;
 
-    // キャラの画像
+    // Sprite
     public Sprite CharacterBattleSprite;
     public Sprite CharacterIconSprite;
     public Sprite CharacterCutinSprite;
+
+    // 追加
+    public Sprite CharacterAttackSprite;
     public Sprite CharacterDamageSprite;
 
-    // 属性（0：赤、1：青、2：緑、3：黄色、4：紫、5：回復、6：なし）
+    // 属性
     public int MainElementType;
     public int SubElementType;
 
-    // 敵キャラ固有の攻撃間隔（秒）
-    // 味方は書き込まない
+    // 敵専用
     public float AttackInterval = 5.0f;
 }
