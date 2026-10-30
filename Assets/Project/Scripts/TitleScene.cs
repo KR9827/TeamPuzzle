@@ -6,7 +6,7 @@ public class TitleScene : MonoBehaviour
 {
     [SerializeField] UIDocument uiDocument;
 
-    private Button changeToPartyEditButton;
+    private Button changeToBattleButton;
     private Button exitButton;
 
     void Start()
@@ -18,12 +18,12 @@ public class TitleScene : MonoBehaviour
     {
         var root = uiDocument.rootVisualElement;
 
-        changeToPartyEditButton = root.Q<Button>("GameStartButton");
+        changeToBattleButton = root.Q<Button>("GameStartButton");
         exitButton = root.Q<Button>("ExitButton");
 
-        if (changeToPartyEditButton != null)
+        if (changeToBattleButton != null)
         {
-            changeToPartyEditButton.clicked += OnClickPartyEditButton;
+            changeToBattleButton.clicked += OnClickPartyEditButton;
         }
 
         if (exitButton != null)
@@ -34,9 +34,9 @@ public class TitleScene : MonoBehaviour
 
     void OnDisable()
     {
-        if (changeToPartyEditButton != null)
+        if (changeToBattleButton != null)
         {
-            changeToPartyEditButton.clicked -= OnClickPartyEditButton;
+            changeToBattleButton.clicked -= OnClickPartyEditButton;
         }
 
         if (exitButton != null)
@@ -47,9 +47,9 @@ public class TitleScene : MonoBehaviour
 
     private void OnClickPartyEditButton()
     {
-        GameManager.Instance.ChangeScene("PartyEditScene");
+        GameManager.Instance.ChangeScene("BattleScene");
 
-        Debug.Log("パーティー編成、が押された");
+        Debug.Log("戦闘、が押された");
     }
 
     private void OnClickExitButton()
