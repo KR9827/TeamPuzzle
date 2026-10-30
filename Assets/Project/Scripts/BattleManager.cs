@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// 戦闘全体管理
@@ -20,6 +22,11 @@ public class BattleManager : MonoBehaviour
 
     private bool isBattleOver = false;
 
+    // オプションのスクリプトを取得
+    [SerializeField] private Option optionWindow;
+    // ポーズ中かのフラグ
+    private bool isPaused = false;
+
     private void Start()
     {
         if (GameManager.Instance == null)
@@ -35,6 +42,11 @@ public class BattleManager : MonoBehaviour
 
     private void Update()
     {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            TogglePause();
+        }
+
         if (isBattleOver)
             return;
 
@@ -313,4 +325,24 @@ public class BattleManager : MonoBehaviour
     }
 
     #endregion
+
+    void TogglePause()
+    {
+        if (optionWindow == null) return;
+
+        // ポーズ状態を反転させる
+        isPaused = !isPaused;
+
+        if (isPaused)
+        {
+            Time.timeScale = 0.0f;
+            optionWindow.Open();
+        }
+        else
+        {
+            Time.timeScale = 1.0f;
+            optionWindow.Close();
+        }
+    }
 }
+
