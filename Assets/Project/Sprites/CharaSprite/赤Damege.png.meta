@@ -69,7 +69,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 1080
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -131,59 +131,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\u8D64Damege_0"
-      rect:
-        serializedVersion: 2
-        x: 2
-        y: 638
-        width: 187
-        height: 218
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 820a6fd159355b590800000000000000
-      internalID: -7659123691355725784
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "\u8D64Damege_1"
-      rect:
-        serializedVersion: 2
-        x: 168
-        y: 606
-        width: 70
-        height: 61
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 42cf5e16134669a40800000000000000
-      internalID: 5374593368571903012
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: "\u8D64Damege_2"
       rect:
         serializedVersion: 2
-        x: 176
+        x: 5
         y: 101
-        width: 892
+        width: 1063
         height: 787
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -196,99 +152,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: "\u8D64Damege_3"
-      rect:
-        serializedVersion: 2
-        x: 114
-        y: 599
-        width: 44
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bf7d9cde6991c6100800000000000000
-      internalID: 102485027547895803
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "\u8D64Damege_4"
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 544
-        width: 76
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9efb9971226be9110800000000000000
-      internalID: 1269652402506153961
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "\u8D64Damege_5"
-      rect:
-        serializedVersion: 2
-        x: 137
-        y: 480
-        width: 44
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d5188cb99b8da7680800000000000000
-      internalID: -8756448233774349987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: "\u8D64Damege_6"
-      rect:
-        serializedVersion: 2
-        x: 129
-        y: 433
-        width: 36
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c195c3fb8cbaeb6e0800000000000000
-      internalID: -1819828320720889572
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3ce16c4ba73484647b86f6cdb80c7e8c
     internalID: 0
     vertices: []
     indices: 
@@ -305,6 +173,7 @@ TextureImporter:
       "\u8D64Damege_4": 1269652402506153961
       "\u8D64Damege_5": -8756448233774349987
       "\u8D64Damege_6": -1819828320720889572
+      "\u8D64Damege_7": -2084279926
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

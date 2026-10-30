@@ -15,14 +15,14 @@ MonoBehaviour:
   Id: 2
   CharacterName: "\u30D0\u30D6\u30EB\u30B9"
   MaxHP: 100
-  Attack: 25
+  Attack: 10
   HealingPower: 30
   ActiveSkill: {fileID: 0}
   PassiveSkill: {fileID: 0}
   CharacterBattleSprite: {fileID: -635382412726639064, guid: 3c15b7c7b07b49c4fbd21120216137ff, type: 3}
   CharacterIconSprite: {fileID: -635382412726639064, guid: 3c15b7c7b07b49c4fbd21120216137ff, type: 3}
   CharacterCutinSprite: {fileID: -635382412726639064, guid: 3c15b7c7b07b49c4fbd21120216137ff, type: 3}
-  CharacterDamageSprite: {fileID: 0}
+  CharacterDamageSprite: {fileID: -7141064759111250651, guid: b251a44b56e99354981fbfa85769a4b0, type: 3}
   MainElementType: 2
   SubElementType: 3
   AttackInterval: 0
