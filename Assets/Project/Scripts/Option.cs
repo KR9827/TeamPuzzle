@@ -12,24 +12,26 @@ public class Option : MonoBehaviour
     {
         var root = uiDocument.rootVisualElement;
 
-        returnToBattleButton = root.Q<Button>("ChangeToTitleButton");
-        changeToPartyEditButton = root.Q<Button>("ChangeToBattleButton");
-        changeToTitleButton = root.Q<Button>("ChangeToPartyEditButton");
+        returnToBattleButton = root.Q<Button>("ReturnToBattleButton");
+        changeToPartyEditButton = root.Q<Button>("ChangeToPartyEditButton");
+        changeToTitleButton = root.Q<Button>("ChangeToTitleButton");
 
         if (returnToBattleButton != null)
         {
             returnToBattleButton.clicked += OnClickBattleButton;
         }
 
-        if (changeToPartyEditButton != null)
-        {
-            changeToPartyEditButton.clicked += OnClickPartyEditButton;
-        }
+        //if (changeToPartyEditButton != null)
+        //{
+        //    changeToPartyEditButton.clicked += OnClickPartyEditButton;
+        //}
 
         if (changeToTitleButton != null)
         {
             changeToTitleButton.clicked += OnClickTitleButton;
         }
+
+        Close();
     }
 
     void OnDisable()
@@ -39,10 +41,10 @@ public class Option : MonoBehaviour
             returnToBattleButton.clicked -= OnClickBattleButton;
         }
 
-        if (changeToPartyEditButton != null)
-        {
-            changeToPartyEditButton.clicked -= OnClickPartyEditButton;
-        }
+        //if (changeToPartyEditButton != null)
+        //{
+        //    changeToPartyEditButton.clicked -= OnClickPartyEditButton;
+        //}
 
         if (changeToTitleButton != null)
         {
@@ -50,20 +52,49 @@ public class Option : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// オプション画面を開く処理
+    /// </summary>
+    public void Open()
+    {
+        if (uiDocument != null && uiDocument.rootVisualElement != null)
+        {
+            uiDocument.rootVisualElement.style.display = DisplayStyle.Flex;
+        }
+    }
+
+    /// <summary>
+    /// オプション画面を閉じる処理
+    /// </summary>
+    public void Close()
+    {
+        if (uiDocument != null && uiDocument.rootVisualElement != null)
+        {
+            uiDocument.rootVisualElement.style.display = DisplayStyle.None;
+        }
+    }
+
     private void OnClickBattleButton()
     {
+        // ゲーム時間を戻す
+        Time.timeScale = 1.0f;
+
         // オプション画面を閉じる
+        Close();
     }
 
-    private void OnClickPartyEditButton()
-    {
-        GameManager.Instance.ChangeScene("PartyEditScene");
+    //private void OnClickPartyEditButton()
+    //{
+    //    GameManager.Instance.ChangeScene("PartyEditScene");
 
-        Debug.Log("パーティー編成、が押された");
-    }
+    //    Debug.Log("パーティー編成、が押された");
+    //}
 
     private void OnClickTitleButton()
     {
+        // ゲーム時間を戻す
+        Time.timeScale = 1.0f;
+
         GameManager.Instance.ChangeScene("TitleScene");
 
         Debug.Log("タイトルへ戻る、が押された");

@@ -41,24 +41,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "kariChangeToBattleScene",
-                    "type": "Button",
-                    "id": "569ed884-9a2f-4a40-946b-c75fa2ebed32",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "kariChangeToPartyEditScene",
-                    "type": "Button",
-                    "id": "30b1b22b-7eb6-4ba3-8be1-ec14d710b085",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -257,28 +239,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "decision",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "c8acca8a-bee2-41c4-92dc-484d7ded8dfc",
-                    "path": "<Keyboard>/numpad1",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "kariChangeToBattleScene",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "9d6123b0-798f-435d-b29d-28ffb3d1fddd",
-                    "path": "<Keyboard>/numpad2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "kariChangeToPartyEditScene",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
