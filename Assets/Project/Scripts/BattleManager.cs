@@ -14,11 +14,70 @@ public class BattleManager : MonoBehaviour
     [SerializeField]
     private Transform[] playerPositions;
 
+    [Header("プレイヤーアイコン")]
+    [SerializeField]
+    private SpriteRenderer[] playerIcons;
+
     [Header("敵キャラ")]
     [SerializeField] private List<CharacterBase> enemyTeam = new();
 
     [SerializeField]
     private Transform[] enemyPositions;
+
+    [Header("敵アイコン")]
+    [SerializeField]
+    private SpriteRenderer[] enemyIcons;
+
+    [Header("ターゲット選択")]
+    [SerializeField]
+    private SpriteRenderer[] selectTargets;
+
+    private int currentTargetIndex = 0;
+
+    /// <summary>
+    /// 選択中の現在のターゲットを取得
+    /// </summary>
+    private CharacterBase GetCurrentTargetEnemy()
+    {
+        if (currentTargetIndex < 0 ||
+            currentTargetIndex >= enemyTeam.Count)
+            return null;
+
+        CharacterBase enemy =
+            enemyTeam[currentTargetIndex];
+
+        if (enemy == null)
+            return null;
+
+        if (!enemy.IsAlive)
+            return null;
+
+        return enemy;
+    }
+
+
+    /// <summary>
+    /// 生存しているキャラクターからランダムにターゲットを取得
+    /// </summary>
+    private CharacterBase GetRandomAliveCharacter(
+        List<CharacterBase> team
+    )
+    {
+        List<CharacterBase> aliveList =
+            team.FindAll(c =>
+                c != null &&
+                c.IsAlive);
+
+        if (aliveList.Count == 0)
+            return null;
+
+        int index =
+            Random.Range(
+                0,
+                aliveList.Count);
+
+        return aliveList[index];
+    }
 
     private bool isBattleOver = false;
 
@@ -38,6 +97,8 @@ public class BattleManager : MonoBehaviour
 
         SetupPlayerTeam();
         SetupEnemyTeam();
+
+        UpdateTargetVisual();
     }
 
     private void Update()
@@ -51,6 +112,8 @@ public class BattleManager : MonoBehaviour
             return;
 
         UpdateEnemyAttackTimer();
+
+        HandleTargetSelection();
     }
 
     #region Setup
@@ -89,6 +152,13 @@ public class BattleManager : MonoBehaviour
             {
                 player.Initialize(selected[i]);
 
+                if (i < playerIcons.Length && playerIcons[i] != null)
+                {
+                    playerIcons[i].sprite =
+                        selected[i].CharacterIconSprite;
+                }
+
+
                 Debug.Log(
                     $"[BattleManager] 選択キャラ適用 : {selected[i].CharacterName}"
                 );
@@ -99,6 +169,12 @@ public class BattleManager : MonoBehaviour
                 if (player.Data != null)
                 {
                     player.Initialize(player.Data);
+
+                    if (i < playerIcons.Length && playerIcons[i] != null)
+                    {
+                        playerIcons[i].sprite =
+                            player.Data.CharacterIconSprite;
+                    }
 
                     Debug.Log(
                         $"[BattleManager] デフォルトキャラ適用 : {player.Data.CharacterName}"
@@ -139,6 +215,12 @@ public class BattleManager : MonoBehaviour
             {
                 enemy.Initialize(enemy.Data);
 
+                if (i < enemyIcons.Length && enemyIcons[i] != null)
+                {
+                    enemyIcons[i].sprite =
+                        enemy.Data.CharacterIconSprite;
+                }
+
                 Debug.Log(
                     $"[BattleManager] 敵配置 : {enemy.Data.CharacterName}"
                 );
@@ -172,7 +254,8 @@ public class BattleManager : MonoBehaviour
                 continue;
 
             CharacterBase target =
-                GetFirstAliveCharacter(playerTeam);
+                GetRandomAliveCharacter(playerTeam);
+
 
             if (target == null)
                 return;
@@ -186,6 +269,78 @@ public class BattleManager : MonoBehaviour
             enemy.ResetAttackTimer();
 
             CheckBattleResult();
+        }
+    }
+
+    #endregion
+
+    #region SelectTarget
+
+    private void UpdateTargetVisual()
+    {
+        for (int i = 0; i < selectTargets.Length; i++)
+        {
+            if (selectTargets[i] == null)
+                continue;
+
+            Color c = selectTargets[i].color;
+
+            c.a =
+                i == currentTargetIndex
+                ? 1.0f
+                : 0.0f;
+
+            selectTargets[i].color = c;
+        }
+    }
+
+    private void HandleTargetSelection()
+    {
+        if (!Mouse.current.leftButton.wasPressedThisFrame)
+            return;
+
+        Vector2 mousePos =
+            Camera.main.ScreenToWorldPoint(
+                Mouse.current.position.ReadValue());
+
+        RaycastHit2D hit =
+            Physics2D.Raycast(
+                mousePos,
+                Vector2.zero);
+
+        if (!hit.collider)
+            return;
+
+        for (int i = 0; i < selectTargets.Length; i++)
+        {
+            if (hit.collider.gameObject ==
+                selectTargets[i].gameObject)
+            {
+                currentTargetIndex = i;
+
+                UpdateTargetVisual();
+
+                Debug.Log(
+                    $"ターゲット変更 : {enemyTeam[i].Name}");
+
+                break;
+            }
+        }
+    }
+
+    private void SelectNextAliveEnemy()
+    {
+        for (int i = 0; i < enemyTeam.Count; i++)
+        {
+            if (enemyTeam[i] != null &&
+                enemyTeam[i].IsAlive)
+            {
+                currentTargetIndex = i;
+
+                UpdateTargetVisual();
+
+                return;
+            }
         }
     }
 
@@ -205,7 +360,7 @@ public class BattleManager : MonoBehaviour
             return;
 
         CharacterBase targetEnemy =
-            GetFirstAliveCharacter(enemyTeam);
+            GetCurrentTargetEnemy();
 
         if (targetEnemy == null)
             return;
@@ -243,13 +398,15 @@ public class BattleManager : MonoBehaviour
                 $"{player.Name} が {targetEnemy.Name} に {totalDamage} ダメージ"
             );
 
-            targetEnemy.TakeDamage(totalDamage);
+            player.AttackTarget(targetEnemy, bonus);
 
             // 敵が死んだら次の敵へ
             if (!targetEnemy.IsAlive)
             {
+                SelectNextAliveEnemy();
+
                 targetEnemy =
-                    GetFirstAliveCharacter(enemyTeam);
+                    GetCurrentTargetEnemy();
             }
         }
 
@@ -259,6 +416,11 @@ public class BattleManager : MonoBehaviour
     #endregion
 
     #region BattleResult
+
+    public void CheckBattleState()
+    {
+        CheckBattleResult();
+    }
 
     private void CheckBattleResult()
     {
