@@ -20,7 +20,7 @@ MonoBehaviour:
   ActiveSkill: {fileID: 0}
   PassiveSkill: {fileID: 0}
   CharacterBattleSprite: {fileID: 1599650296112252125, guid: 194a9f8b23ecbe744b72290f6320bad1, type: 3}
-  CharacterIconSprite: {fileID: 1599650296112252125, guid: 194a9f8b23ecbe744b72290f6320bad1, type: 3}
+  CharacterIconSprite: {fileID: 8181704919084808337, guid: 30b7e7d372839db4ebd5b894aad8a924, type: 3}
   CharacterCutinSprite: {fileID: 1599650296112252125, guid: 194a9f8b23ecbe744b72290f6320bad1, type: 3}
   CharacterAttackSprite: {fileID: -4811271814979337066, guid: fe321a7ee4085f84299bcebdcb6a11a7, type: 3}
   CharacterDamageSprite: {fileID: 5558956956949040325, guid: d15f1b94997dda942a3e2986416dc0cf, type: 3}

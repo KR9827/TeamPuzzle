@@ -41,13 +41,24 @@ public class CharacterBase : MonoBehaviour
     [Header("HPBar")]
     private float hpBarMaxScaleX = 1.737f;
 
-    // Sprite関連
+    // Sprite演出系 
     private SpriteRenderer spriteRenderer;
     private Coroutine spriteCoroutine;
+    private Coroutine hitEffectCoroutine;
 
-    [Header("Sprite演出時間")]
+    private Color defaultColor = Color.white;
+
+    [Header("Sprite変更時間")]
     public float attackSpriteDuration = 0.3f;
     public float damageSpriteDuration = 0.3f;
+
+    [Header("攻撃演出")]
+    [SerializeField] private float attackMoveDistance = 0.8f;
+    [SerializeField] private float attackMoveTime = 0.08f;
+
+    [Header("被弾演出")]
+    [SerializeField] private float hitShakeDistance = 0.12f;
+    [SerializeField] private float hitShakeDuration = 0.15f;
 
 #region Initialize
 
@@ -73,6 +84,12 @@ public class CharacterBase : MonoBehaviour
         IsAlive = true;
 
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (spriteRenderer != null)
+        {
+            defaultColor =
+                spriteRenderer.color;
+        }
 
         if (spriteRenderer != null &&
             data.CharacterBattleSprite != null)
@@ -156,6 +173,14 @@ public class CharacterBase : MonoBehaviour
 
         PlayDamageSprite();
 
+        if (hitEffectCoroutine != null)
+        {
+            StopCoroutine(hitEffectCoroutine);
+        }
+
+        hitEffectCoroutine =
+            StartCoroutine(HitEffectRoutine());
+
         CheckAlive();
         UpdateHPUI();
     }
@@ -176,6 +201,49 @@ public class CharacterBase : MonoBehaviour
         UpdateHPUI();
     }
 
+    private IEnumerator HitEffectRoutine()
+    {
+        if (spriteRenderer == null)
+            yield break;
+
+        Vector3 startPos =
+            transform.position;
+
+        spriteRenderer.color =
+            new Color(
+                1f,
+                0.3f,
+                0.3f,
+                1f);
+
+        float elapsed = 0f;
+
+        while (elapsed < hitShakeDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float offset =
+                Mathf.Sin(
+                    elapsed * 80f)
+                * hitShakeDistance;
+
+            transform.position =
+                startPos +
+                Vector3.right *
+                offset;
+
+            yield return null;
+        }
+
+        transform.position =
+            startPos;
+
+        spriteRenderer.color =
+            defaultColor;
+
+        hitEffectCoroutine = null;
+    }
+
 #endregion
 
 #region Attack
@@ -183,18 +251,12 @@ public class CharacterBase : MonoBehaviour
     // 攻撃
     //------------------------------------------------
 
-    public void AttackTarget(
-        CharacterBase target,
-        int bonusPower)
+    public void AttackTarget(CharacterBase target, int bonusPower)
     {
-        if (!IsAlive) return;
+        if (!IsAlive)
+            return;
 
-        PlayAttackSprite();
-
-        int damage =
-            CalculateDamage(bonusPower);
-
-        target.TakeDamage(damage);
+        StartCoroutine(AttackRoutine(target, bonusPower));
     }
 
     public int CalculateDamage(
@@ -203,6 +265,73 @@ public class CharacterBase : MonoBehaviour
         return Attack + bonusPower;
     }
 
+    private IEnumerator AttackRoutine(
+        CharacterBase target,
+        int bonusPower)
+    {
+        PlayAttackSprite();
+
+        yield return StartCoroutine(
+            AttackMoveRoutine());
+
+        int damage =
+            CalculateDamage(
+                bonusPower);
+
+        target.TakeDamage(damage);
+    }
+
+    private IEnumerator AttackMoveRoutine()
+    {
+        Vector3 startPos =
+            transform.position;
+
+        bool isPlayer =
+            transform.position.x < 0f;
+
+        float direction =
+            isPlayer ? 1f : -1f;
+
+        Vector3 targetPos =
+            startPos +
+            Vector3.right *
+            attackMoveDistance *
+            direction;
+
+        float timer = 0f;
+
+        while (timer < attackMoveTime)
+        {
+            timer += Time.deltaTime;
+
+            transform.position =
+                Vector3.Lerp(
+                    startPos,
+                    targetPos,
+                    timer /
+                    attackMoveTime);
+
+            yield return null;
+        }
+
+        timer = 0f;
+
+        while (timer < attackMoveTime)
+        {
+            timer += Time.deltaTime;
+
+            transform.position =
+                Vector3.Lerp(
+                    targetPos,
+                    startPos,
+                    timer /
+                    attackMoveTime);
+
+            yield return null;
+        }
+
+        transform.position = startPos;
+    }
 #endregion
 
 #region Sprite Change
@@ -344,6 +473,14 @@ public class CharacterBase : MonoBehaviour
         {
             attackTimerText.gameObject
                 .SetActive(false);
+        }
+
+        BattleManager battle =
+            FindFirstObjectByType<BattleManager>();
+
+        if (battle != null)
+        {
+            battle.CheckBattleState();
         }
     }
 
