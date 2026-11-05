@@ -85,6 +85,8 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private Option optionWindow;
     // ポーズ中かのフラグ
     private bool isPaused = false;
+    // セッター関数
+    public void SetIsPaused(bool flag) { isPaused = flag; }
 
     private void Start()
     {

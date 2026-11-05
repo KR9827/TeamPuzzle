@@ -8,6 +8,8 @@ public class Option : MonoBehaviour
     private Button changeToPartyEditButton;
     private Button changeToTitleButton;    
 
+    [SerializeField] private BattleManager battleManager;
+
     void OnEnable()
     {
         var root = uiDocument.rootVisualElement;
@@ -78,6 +80,11 @@ public class Option : MonoBehaviour
     {
         // ゲーム時間を戻す
         Time.timeScale = 1.0f;
+
+        if (battleManager != null)
+        {
+            battleManager.SetIsPaused(false);
+        }
 
         // オプション画面を閉じる
         Close();
