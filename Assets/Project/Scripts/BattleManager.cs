@@ -285,12 +285,19 @@ public class BattleManager : MonoBehaviour
             if (selectTargets[i] == null)
                 continue;
 
-            Color c = selectTargets[i].color;
+            bool visible =
+                i == currentTargetIndex &&
+                i < enemyTeam.Count &&
+                enemyTeam[i] != null &&
+                enemyTeam[i].IsAlive;
+
+            Color c =
+                selectTargets[i].color;
 
             c.a =
-                i == currentTargetIndex
-                ? 1.0f
-                : 0.0f;
+                visible
+                ? 210f / 255f
+                : 0f;
 
             selectTargets[i].color = c;
         }
@@ -315,35 +322,66 @@ public class BattleManager : MonoBehaviour
 
         for (int i = 0; i < selectTargets.Length; i++)
         {
-            if (hit.collider.gameObject ==
+            if (selectTargets[i] == null)
+                continue;
+
+            if (hit.collider.gameObject !=
                 selectTargets[i].gameObject)
-            {
-                currentTargetIndex = i;
+                continue;
 
-                UpdateTargetVisual();
+            if (i >= enemyTeam.Count)
+                return;
 
-                Debug.Log(
-                    $"ターゲット変更 : {enemyTeam[i].Name}");
+            if (enemyTeam[i] == null)
+                return;
 
-                break;
-            }
+            if (!enemyTeam[i].IsAlive)
+                return;
+
+            currentTargetIndex = i;
+
+            UpdateTargetVisual();
+
+            Debug.Log(
+                $"ターゲット変更 : {enemyTeam[i].Name}");
+
+            break;
         }
     }
 
     private void SelectNextAliveEnemy()
     {
-        for (int i = 0; i < enemyTeam.Count; i++)
+        int startIndex =
+            currentTargetIndex;
+
+        for (int offset = 1;
+            offset <= enemyTeam.Count;
+            offset++)
         {
-            if (enemyTeam[i] != null &&
-                enemyTeam[i].IsAlive)
+            int nextIndex =
+                (startIndex + offset)
+                % enemyTeam.Count;
+
+            CharacterBase target =
+                enemyTeam[nextIndex];
+
+            if (target != null &&
+                target.IsAlive)
             {
-                currentTargetIndex = i;
+                currentTargetIndex =
+                    nextIndex;
 
                 UpdateTargetVisual();
+
+                Debug.Log(
+                    $"ターゲット自動変更 : {target.Name}");
 
                 return;
             }
         }
+
+        Debug.Log(
+            "生存敵なし");
     }
 
     #endregion
@@ -402,14 +440,7 @@ public class BattleManager : MonoBehaviour
 
             player.AttackTarget(targetEnemy, bonus);
 
-            // 敵が死んだら次の敵へ
-            if (!targetEnemy.IsAlive)
-            {
-                SelectNextAliveEnemy();
 
-                targetEnemy =
-                    GetCurrentTargetEnemy();
-            }
         }
 
         CheckBattleResult();
@@ -508,5 +539,37 @@ public class BattleManager : MonoBehaviour
             optionWindow.Close();
         }
     }
-}
 
+    #region DeathEvent
+
+    public void OnCharacterDead(
+        CharacterBase deadCharacter)
+    {
+        if (deadCharacter == null)
+            return;
+
+        // 敵が死んだ場合
+        if (enemyTeam.Contains(deadCharacter))
+        {
+            Debug.Log(
+                $"敵死亡 : {deadCharacter.Name}");
+
+            // 現在選択中の敵だったら
+            if (currentTargetIndex < enemyTeam.Count &&
+                enemyTeam[currentTargetIndex] ==
+                deadCharacter)
+            {
+                SelectNextAliveEnemy();
+            }
+        }
+
+        // プレイヤー死亡
+        if (playerTeam.Contains(deadCharacter))
+        {
+            Debug.Log(
+                $"味方死亡 : {deadCharacter.Name}");
+        }
+    }
+
+    #endregion
+}
