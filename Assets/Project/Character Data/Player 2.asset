@@ -27,3 +27,5 @@ MonoBehaviour:
   MainElementType: 2
   SubElementType: 3
   AttackInterval: 0
+  AttackSE: {fileID: 8300000, guid: 00c5938e71fa9274cab4df045b2c4c95, type: 3}
+  DamageSE: {fileID: 8300000, guid: 64a4f5a4914b86647880499c66fed619, type: 3}
