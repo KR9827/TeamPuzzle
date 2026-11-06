@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: 1
   CharacterName: "\u30EC\u30D9\u30C3\u30AB"
   MaxHP: 100
-  Attack: 10
+  Attack: 2055
   HealingPower: 40
   ActiveSkill: {fileID: 0}
   PassiveSkill: {fileID: 0}

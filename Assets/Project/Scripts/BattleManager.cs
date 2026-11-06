@@ -287,10 +287,7 @@ public class BattleManager : MonoBehaviour
 
             Color c = selectTargets[i].color;
 
-            c.a =
-                i == currentTargetIndex
-                ? 1.0f
-                : 0.0f;
+            c.a = (i == currentTargetIndex ? 210f / 255f :0f);
 
             selectTargets[i].color = c;
         }
@@ -315,15 +312,17 @@ public class BattleManager : MonoBehaviour
 
         for (int i = 0; i < selectTargets.Length; i++)
         {
-            if (hit.collider.gameObject ==
-                selectTargets[i].gameObject)
+            if (hit.collider.gameObject == selectTargets[i].gameObject)
             {
+                if (enemyTeam[i] == null) return;
+
+                if (!enemyTeam[i].IsAlive) return;
+
                 currentTargetIndex = i;
 
                 UpdateTargetVisual();
 
-                Debug.Log(
-                    $"ターゲット変更 : {enemyTeam[i].Name}");
+                Debug.Log($"ターゲット変更 : {enemyTeam[i].Name}");
 
                 break;
             }
@@ -332,14 +331,19 @@ public class BattleManager : MonoBehaviour
 
     private void SelectNextAliveEnemy()
     {
-        for (int i = 0; i < enemyTeam.Count; i++)
+        int startIndex = currentTargetIndex;
+
+        for (int offset = 1; offset <= enemyTeam.Count; offset++)
         {
-            if (enemyTeam[i] != null &&
-                enemyTeam[i].IsAlive)
+            int index = (startIndex + offset) % enemyTeam.Count;
+
+            if (enemyTeam[index] != null && enemyTeam[index].IsAlive)
             {
-                currentTargetIndex = i;
+                currentTargetIndex = index;
 
                 UpdateTargetVisual();
+
+                Debug.Log( $"次ターゲット : {enemyTeam[index].Name}");
 
                 return;
             }
@@ -405,10 +409,11 @@ public class BattleManager : MonoBehaviour
             // 敵が死んだら次の敵へ
             if (!targetEnemy.IsAlive)
             {
+                Debug.Log("次ターゲット探索");
+
                 SelectNextAliveEnemy();
 
-                targetEnemy =
-                    GetCurrentTargetEnemy();
+                targetEnemy = GetCurrentTargetEnemy();
             }
         }
 
