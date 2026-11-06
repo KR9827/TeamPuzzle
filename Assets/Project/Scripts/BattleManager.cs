@@ -285,9 +285,19 @@ public class BattleManager : MonoBehaviour
             if (selectTargets[i] == null)
                 continue;
 
-            Color c = selectTargets[i].color;
+            bool visible =
+                i == currentTargetIndex &&
+                i < enemyTeam.Count &&
+                enemyTeam[i] != null &&
+                enemyTeam[i].IsAlive;
 
-            c.a = (i == currentTargetIndex ? 210f / 255f :0f);
+            Color c =
+                selectTargets[i].color;
+
+            c.a =
+                visible
+                ? 210f / 255f
+                : 0f;
 
             selectTargets[i].color = c;
         }
@@ -312,42 +322,66 @@ public class BattleManager : MonoBehaviour
 
         for (int i = 0; i < selectTargets.Length; i++)
         {
-            if (hit.collider.gameObject == selectTargets[i].gameObject)
-            {
-                if (enemyTeam[i] == null) return;
+            if (selectTargets[i] == null)
+                continue;
 
-                if (!enemyTeam[i].IsAlive) return;
+            if (hit.collider.gameObject !=
+                selectTargets[i].gameObject)
+                continue;
 
-                currentTargetIndex = i;
+            if (i >= enemyTeam.Count)
+                return;
 
-                UpdateTargetVisual();
+            if (enemyTeam[i] == null)
+                return;
 
-                Debug.Log($"ターゲット変更 : {enemyTeam[i].Name}");
+            if (!enemyTeam[i].IsAlive)
+                return;
 
-                break;
-            }
+            currentTargetIndex = i;
+
+            UpdateTargetVisual();
+
+            Debug.Log(
+                $"ターゲット変更 : {enemyTeam[i].Name}");
+
+            break;
         }
     }
 
     private void SelectNextAliveEnemy()
     {
-        int startIndex = currentTargetIndex;
+        int startIndex =
+            currentTargetIndex;
 
-        for (int offset = 1; offset <= enemyTeam.Count; offset++)
+        for (int offset = 1;
+            offset <= enemyTeam.Count;
+            offset++)
         {
-            int index = (startIndex + offset) % enemyTeam.Count;
+            int nextIndex =
+                (startIndex + offset)
+                % enemyTeam.Count;
 
-            if (enemyTeam[index] != null && enemyTeam[index].IsAlive)
+            CharacterBase target =
+                enemyTeam[nextIndex];
+
+            if (target != null &&
+                target.IsAlive)
             {
-                currentTargetIndex = index;
+                currentTargetIndex =
+                    nextIndex;
 
                 UpdateTargetVisual();
 
-                Debug.Log( $"次ターゲット : {enemyTeam[index].Name}");
+                Debug.Log(
+                    $"ターゲット自動変更 : {target.Name}");
 
                 return;
             }
         }
+
+        Debug.Log(
+            "生存敵なし");
     }
 
     #endregion
@@ -406,15 +440,7 @@ public class BattleManager : MonoBehaviour
 
             player.AttackTarget(targetEnemy, bonus);
 
-            // 敵が死んだら次の敵へ
-            if (!targetEnemy.IsAlive)
-            {
-                Debug.Log("次ターゲット探索");
 
-                SelectNextAliveEnemy();
-
-                targetEnemy = GetCurrentTargetEnemy();
-            }
         }
 
         CheckBattleResult();
@@ -513,5 +539,37 @@ public class BattleManager : MonoBehaviour
             optionWindow.Close();
         }
     }
-}
 
+    #region DeathEvent
+
+    public void OnCharacterDead(
+        CharacterBase deadCharacter)
+    {
+        if (deadCharacter == null)
+            return;
+
+        // 敵が死んだ場合
+        if (enemyTeam.Contains(deadCharacter))
+        {
+            Debug.Log(
+                $"敵死亡 : {deadCharacter.Name}");
+
+            // 現在選択中の敵だったら
+            if (currentTargetIndex < enemyTeam.Count &&
+                enemyTeam[currentTargetIndex] ==
+                deadCharacter)
+            {
+                SelectNextAliveEnemy();
+            }
+        }
+
+        // プレイヤー死亡
+        if (playerTeam.Contains(deadCharacter))
+        {
+            Debug.Log(
+                $"味方死亡 : {deadCharacter.Name}");
+        }
+    }
+
+    #endregion
+}

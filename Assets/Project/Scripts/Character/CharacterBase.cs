@@ -497,8 +497,7 @@ public class CharacterBase : MonoBehaviour
 
         if (attackTimerText != null)
         {
-            attackTimerText.gameObject
-                .SetActive(false);
+            attackTimerText.gameObject.SetActive(false);
         }
 
         BattleManager battle =
@@ -506,6 +505,10 @@ public class CharacterBase : MonoBehaviour
 
         if (battle != null)
         {
+            // 死亡通知
+            battle.OnCharacterDead(this);
+
+            // 勝敗判定
             battle.CheckBattleState();
         }
     }
