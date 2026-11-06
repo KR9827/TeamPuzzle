@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
+using UnityEngine.InputSystem.Utilities;
 
 public class CharacterBase : MonoBehaviour
 {
@@ -59,6 +61,22 @@ public class CharacterBase : MonoBehaviour
     [Header("被弾演出")]
     [SerializeField] private float hitShakeDistance = 0.12f;
     [SerializeField] private float hitShakeDuration = 0.15f;
+
+    [Header("SE")]
+    [SerializeField] private AudioSource audioSource;
+
+#region Awake
+
+    void Awake()
+    {
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
+    }
+
+#endregion
+
 
 #region Initialize
 
@@ -173,6 +191,9 @@ public class CharacterBase : MonoBehaviour
 
         PlayDamageSprite();
 
+        // SEの再生
+        PlayDamageSE();
+
         if (hitEffectCoroutine != null)
         {
             StopCoroutine(hitEffectCoroutine);
@@ -269,6 +290,9 @@ public class CharacterBase : MonoBehaviour
         CharacterBase target,
         int bonusPower)
     {
+        // SEの再生
+        PlayAttackSE();
+        
         PlayAttackSprite();
 
         yield return StartCoroutine(
@@ -279,6 +303,8 @@ public class CharacterBase : MonoBehaviour
                 bonusPower);
 
         target.TakeDamage(damage);
+
+        
     }
 
     private IEnumerator AttackMoveRoutine()
@@ -485,4 +511,24 @@ public class CharacterBase : MonoBehaviour
     }
 
     #endregion
+
+#region SE
+
+    void PlayAttackSE()
+    {
+        if (!Data || !Data.AttackSE || !audioSource) return;
+
+        audioSource.PlayOneShot(Data.AttackSE);
+    }
+
+    void PlayDamageSE()
+    {
+        if (!Data || !Data.DamageSE || !audioSource) return;
+
+        audioSource.PlayOneShot(Data.DamageSE);
+    }
+
+#endregion
+
 }
+

@@ -31,4 +31,9 @@ public class CharacterData : ScriptableObject
 
     // 敵専用
     public float AttackInterval = 5.0f;
+
+    // 攻撃用SE
+    public AudioClip AttackSE;
+    // 被弾用SE
+    public AudioClip DamageSE;
 }
