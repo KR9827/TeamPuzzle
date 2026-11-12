@@ -16,7 +16,7 @@ MonoBehaviour:
   CharacterName: "\u30D0\u30D6\u30EB\u30B9"
   MaxHP: 100
   Attack: 10
-  HealingPower: 30
+  HealingPower: 10
   ActiveSkill: {fileID: 0}
   PassiveSkill: {fileID: 0}
   CharacterBattleSprite: {fileID: -635382412726639064, guid: 3c15b7c7b07b49c4fbd21120216137ff, type: 3}
@@ -24,8 +24,8 @@ MonoBehaviour:
   CharacterCutinSprite: {fileID: -635382412726639064, guid: 3c15b7c7b07b49c4fbd21120216137ff, type: 3}
   CharacterAttackSprite: {fileID: -5902784570454424204, guid: 81afb369c0a7673499a58e0dbe351070, type: 3}
   CharacterDamageSprite: {fileID: -7141064759111250651, guid: b251a44b56e99354981fbfa85769a4b0, type: 3}
-  MainElementType: 2
-  SubElementType: 3
+  MainElementType: 1
+  SubElementType: 4
   AttackInterval: 0
   AttackSE: {fileID: 8300000, guid: 00c5938e71fa9274cab4df045b2c4c95, type: 3}
   DamageSE: {fileID: 8300000, guid: 64a4f5a4914b86647880499c66fed619, type: 3}

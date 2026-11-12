@@ -25,7 +25,7 @@ MonoBehaviour:
   CharacterAttackSprite: {fileID: -6839782780857720576, guid: ec3fb98cf11610148a4bb0e2cf8d8350, type: 3}
   CharacterDamageSprite: {fileID: 6168195762142765394, guid: 42cffe0df583bdd4e8cef87b8b9e34c6, type: 3}
   MainElementType: 1
-  SubElementType: 0
+  SubElementType: 6
   AttackInterval: 5
   AttackSE: {fileID: 8300000, guid: fa514ca64838a26478c83a8cacf2cd1d, type: 3}
   DamageSE: {fileID: 8300000, guid: 58c1c293c07ab1d44960f16547c66ac0, type: 3}

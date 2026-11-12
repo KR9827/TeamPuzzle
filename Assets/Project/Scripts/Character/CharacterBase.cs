@@ -65,6 +65,9 @@ public class CharacterBase : MonoBehaviour
     [Header("SE")]
     [SerializeField] private AudioSource audioSource;
 
+    [Header("属性フレーム")]
+    [SerializeField] private ElementFrame elementFrame; // インスペクターからアタッチ、または自動取得
+
 #region Awake
 
     void Awake()
@@ -88,7 +91,7 @@ public class CharacterBase : MonoBehaviour
         Name = data.CharacterName;
 
         MaxHP = data.MaxHP;
-        CurrentHP = MaxHP;
+        CurrentHP = MaxHP; // 初期HPは最大HPに設定
 
         Attack = data.Attack;
         HealingPower = data.HealingPower;
@@ -105,16 +108,30 @@ public class CharacterBase : MonoBehaviour
 
         if (spriteRenderer != null)
         {
-            defaultColor =
-                spriteRenderer.color;
+            defaultColor = spriteRenderer.color;
         }
 
-        if (spriteRenderer != null &&
-            data.CharacterBattleSprite != null)
+        if (spriteRenderer != null && data.CharacterBattleSprite != null)
         {
-            spriteRenderer.sprite =
-                data.CharacterBattleSprite;
+            spriteRenderer.sprite = data.CharacterBattleSprite;
         }
+
+        // --- 属性フレームの色を更新 ---
+        if (elementFrame == null)
+        {
+            // アサインされていない場合は自身または子階層から自動取得を試みる
+            elementFrame = GetComponentInChildren<ElementFrame>();
+        }
+
+        if (elementFrame != null)
+        {
+            elementFrame.UpdateFrames(data);
+        }
+        else
+        {
+            Debug.LogWarning($"[{Name}] ElementFrameがアタッチされていません。");
+        }
+        // ------------------------------
 
         UpdateHPUI();
 
