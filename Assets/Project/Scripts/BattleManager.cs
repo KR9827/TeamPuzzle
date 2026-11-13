@@ -399,6 +399,34 @@ public class BattleManager : MonoBehaviour
         if (isBattleOver)
             return;
 
+        float comboMultiplier =
+            CalculateComboMultiplier(currentCombo);
+
+        // ==========================================
+        // ▼ 属性 5（回復ドロップ）が揃った場合の処理
+        // ==========================================
+        if (clearedType == 5)
+        {
+            Debug.Log($"[BattleManager] 回復ドロップ (5) が揃いました (コンボ: {currentCombo})");
+
+            foreach (CharacterBase player in playerTeam)
+            {
+                if (player == null || !player.IsAlive)
+                    continue;
+
+                int healAmount = player.HealingPower;
+
+                player.Heal(healAmount);
+
+                Debug.Log($"{player.Name} が {healAmount} 回復しました。（現在HP: {player.CurrentHP}/{player.MaxHP}）");
+            }
+
+            CheckBattleResult();
+            return;
+        }
+        // ==========================================
+
+        // 攻撃処理
         CharacterBase targetEnemy =
             GetCurrentTargetEnemy();
 
@@ -418,9 +446,6 @@ public class BattleManager : MonoBehaviour
         if (attackers.Count == 0)
             return;
 
-        float comboMultiplier =
-            CalculateComboMultiplier(currentCombo);
-
         foreach (CharacterBase player in attackers)
         {
             if (targetEnemy == null)
@@ -439,8 +464,6 @@ public class BattleManager : MonoBehaviour
             );
 
             player.AttackTarget(targetEnemy, bonus);
-
-
         }
 
         CheckBattleResult();
